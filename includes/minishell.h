@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 18:06:57 by cltan             #+#    #+#             */
-/*   Updated: 2026/08/10 19:50:15 by cltan            ###   ########.fr       */
+/*   Updated: 2026/08/10 20:27:29 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,8 +26,8 @@ typedef enum	e_token_type
 {
 	WORD,
 	PIPE,
-	REDIRECT_IN,
-	REDIRECT_OUT,
+	DIR_IN,
+	DIR_OUT,
 	DELIMITER,
 	APPEND,
 }				t_token_type;
@@ -40,7 +40,7 @@ typedef struct s_token
 }				t_token;
 
 void	handle_sig(int sig);
-void	ft_arg_error(char **av, char envp[]);
-void	ft_lexer(char *input);
+void	ft_arg_error(char **av, char **envp);
+void	ft_lexer(char *input, char **envp);
 
 #endif

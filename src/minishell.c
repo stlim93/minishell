@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 19:31:07 by cltan             #+#    #+#             */
-/*   Updated: 2026/08/10 17:58:17 by cltan            ###   ########.fr       */
+/*   Updated: 2026/08/10 20:27:13 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ void	handle_sig(int sig)
 	rl_redisplay();
 }
 
-int	main(int ac, char **av, char envp[])
+int	main(int ac, char **av, char **envp)
 {
 	char	*input;
 
@@ -38,7 +38,7 @@ int	main(int ac, char **av, char envp[])
 			free(input);
 			break ;
 		}
-		ft_parse(input);
+		ft_lexer(input, envp);
 		free(input);
 	}
 	rl_clear_history();

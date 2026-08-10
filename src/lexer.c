@@ -6,13 +6,13 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/10 17:13:14 by cltan             #+#    #+#             */
-/*   Updated: 2026/08/10 17:15:03 by cltan            ###   ########.fr       */
+/*   Updated: 2026/08/10 20:26:44 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/minishell.h"
 
-void	ft_lexer(char *input)
+void	ft_lexer(char *input, char **envp)
 {
 	printf("Entered: %s\n", input);
 }
