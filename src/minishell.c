@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: stelim <stelim@student.42singapore.sg>     +#+  +:+       +#+        */
+/*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 19:31:07 by cltan             #+#    #+#             */
-/*   Updated: 2026/08/10 17:52:07 by stelim           ###   ########.fr       */
+/*   Updated: 2026/08/10 17:58:17 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,10 +21,12 @@ void	handle_sig(int sig)
 	rl_redisplay();
 }
 
-int	main(int argc, char *argvp[], char *envp[])
+int	main(int ac, char **av, char envp[])
 {
 	char	*input;
 
+	if (ac != 1)
+		ft_arg_error(av, envp);
 	signal(SIGINT, handle_sig);
 	while (1)
 	{
