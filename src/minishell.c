@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
+/*   By: stelim <stelim@student.42singapore.sg>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 19:31:07 by cltan             #+#    #+#             */
-/*   Updated: 2026/08/10 16:54:29 by cltan            ###   ########.fr       */
+/*   Updated: 2026/08/10 17:52:07 by stelim           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,7 @@ void	handle_sig(int sig)
 	rl_redisplay();
 }
 
-void	ft_parse(char *input)
-{
-	printf("Entered: %s\n", input);
-}
-
-int	main(void)
+int	main(int argc, char *argvp[], char *envp[])
 {
 	char	*input;
 

@@ -11,8 +11,8 @@ Minishell working GitHub
 1. Lexer/Tokenisation
 2. Parser
 3. Command table (Linked List)
-4. Execution
-4a. env list
+4. Execution  
+4a. env list  
 4b. Command execution
 
 # Resources
