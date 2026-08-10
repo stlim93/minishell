@@ -6,7 +6,7 @@
 #    By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/21 19:35:44 by cltan             #+#    #+#              #
-#    Updated: 2026/05/21 20:46:06 by cltan            ###   ########.fr        #
+#    Updated: 2026/08/10 16:51:35 by cltan            ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -35,7 +35,7 @@ $(LIBFT):
 	$(MAKE) -C $(LIBFT_DIR)
 
 $(NAME): $(OBJ_FILES) $(LIBFT)
-	$(COMPILER) $(CFLAGS) $(OBJ_FILES) -o $(NAME)
+	$(COMPILER) $(CFLAGS) $(OBJ_FILES) -L$(LIFT_DIR) -lft -lreadline -o $(NAME)
 
 clean:
 	rm -f $(OBJ_FILES)
