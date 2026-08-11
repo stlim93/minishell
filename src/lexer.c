@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/10 17:13:14 by cltan             #+#    #+#             */
-/*   Updated: 2026/08/11 06:54:38 by cltan            ###   ########.fr       */
+/*   Updated: 2026/08/11 07:20:14 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,5 +14,6 @@
 
 t_token	*ft_lexer(char *input)
 {
-
+	(void)input;
+	return (NULL);
 }

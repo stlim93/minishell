@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 19:31:07 by cltan             #+#    #+#             */
-/*   Updated: 2026/08/11 06:57:23 by cltan            ###   ########.fr       */
+/*   Updated: 2026/08/11 07:25:13 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,9 +26,14 @@ int	main(int ac, char **av, char **envp)
 		input = readline("minishell$ ");
 		if (!input)
 			break ;
+		if (ft_strncmp(input, "exit", 4) == 0)
+		{
+			free(input);
+			break ;
+		}
 		if (*input)
 			add_history(input);
-		shell.tokens = ft_lexer(input);
+		shell.token = ft_lexer(input);
 		free(input);
 	}
 	rl_clear_history();

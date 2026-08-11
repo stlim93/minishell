@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 06:44:21 by cltan             #+#    #+#             */
-/*   Updated: 2026/08/11 06:57:48 by cltan            ###   ########.fr       */
+/*   Updated: 2026/08/11 07:19:52 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@ void	handle_sig(int sig)
 {
 	g_signal = sig;
 }
+
 void	init_signal(void)
 {
 	struct sigaction	sa;
