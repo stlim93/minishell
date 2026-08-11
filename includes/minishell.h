@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 18:06:57 by cltan             #+#    #+#             */
-/*   Updated: 2026/08/11 07:00:35 by cltan            ###   ########.fr       */
+/*   Updated: 2026/08/11 09:17:03 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,16 @@ void	handle_sig(int sig);
 void	init_signal(void);
 void	init_shell(t_shell *shell, char **envp);
 void	ft_arg_error(char **av, char **envp);
+void	ft_free_token(t_token *token);
+void	ft_add_token(t_token **origin, t_token **current, t_token *new);
+t_token	*ft_create_token(t_token_type	type, char *content);
 t_token	*ft_lexer(char *input);
+int		ft_isoperator(char c);
+int		ft_isspace(char c);
+int		ft_operator_token(char *input, int i, t_token **origin, t_token **current);
+int		ft_word_token(char *input, int i, t_token **origin, t_token **current);
+int		ft_quote_word(char *input, int i, t_token **origin, t_token **current);
+
+void	ft_print_token(t_token *token);
 
 #endif

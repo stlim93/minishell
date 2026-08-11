@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 19:31:07 by cltan             #+#    #+#             */
-/*   Updated: 2026/08/11 07:25:13 by cltan            ###   ########.fr       */
+/*   Updated: 2026/08/11 09:08:04 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,9 @@ int	main(int ac, char **av, char **envp)
 		if (*input)
 			add_history(input);
 		shell.token = ft_lexer(input);
+		ft_print_token(shell.token);
+		ft_free_token(shell.token);
+		shell.token = NULL;
 		free(input);
 	}
 	rl_clear_history();
