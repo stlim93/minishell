@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 18:06:57 by cltan             #+#    #+#             */
-/*   Updated: 2026/08/12 07:04:12 by cltan            ###   ########.fr       */
+/*   Updated: 2026/08/12 09:12:23 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,7 @@ typedef struct s_token
 {
 	t_token_type	type;
 	char			*content;
+	int				quote_flag;
 	struct s_token	*next;
 }	t_token;
 
@@ -62,10 +63,21 @@ t_token	*ft_create_token(t_token_type	type, char *content);
 t_token	*ft_lexer(char *input);
 int		ft_isoperator(char c);
 int		ft_isspace(char c);
-int		ft_operator_token(char *input, int i, t_token **origin, t_token **current);
+int		ft_operator_token(char *input, int i,
+			t_token **origin, t_token **current);
 int		ft_word_token(char *input, int i, t_token **origin, t_token **current);
+char	*ft_process_word(char *input, int *i, int *single);
+int		ft_tokenise(char *word, int single,
+			t_token **origin, t_token **current);
 char	*ft_regular(char *input, int *i);
 char	*ft_quote(char *input, int *i);
+void	ft_expander(t_token *token, t_shell *shell);
+char	*ft_append_char(char *str, char c);
+void	ft_expand_word(t_token *token, t_shell *shell);
+char	*ft_expand_var(char *result, char *content, int *i, t_shell *shell);
+char	*ft_get_var(char *content, int *i);
+char	*ft_var_value(char *search, char **envp);
+char	*ft_exit_var(char *result, int status);
 
 void	ft_print_token(t_token *token);
 

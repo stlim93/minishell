@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 09:05:00 by cltan             #+#    #+#             */
-/*   Updated: 2026/08/11 09:14:37 by cltan            ###   ########.fr       */
+/*   Updated: 2026/08/12 08:29:55 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	ft_free_token(t_token *token)
 {
-	t_token *curr;
+	t_token	*curr;
 
 	while (token)
 	{

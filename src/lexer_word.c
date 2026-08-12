@@ -6,26 +6,24 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/12 06:36:34 by cltan             #+#    #+#             */
-/*   Updated: 2026/08/12 06:51:46 by cltan            ###   ########.fr       */
+/*   Updated: 2026/08/12 09:17:19 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/minishell.h"
-
 
 int	ft_word_token(char *input, int i, t_token **origin, t_token **current)
 {
 	char	*content;
 	char	*buffer;
 	char	*tmp;
+	int		single;
 
+	single = 0;
 	content = ft_strdup("");
 	while (input[i] && !ft_isspace(input[i]) && !ft_isoperator(input[i]))
 	{
-		if (input[i] == '"' || input[i] == '\'')
-			buffer = ft_quote(input, &i);
-		else
-			buffer = ft_regular(input, &i);
+		buffer = ft_process_word(input, &i, &single);
 		if (!buffer)
 		{
 			free(content);
@@ -34,10 +32,11 @@ int	ft_word_token(char *input, int i, t_token **origin, t_token **current)
 		}
 		tmp = ft_strjoin(content, buffer);
 		free(content);
+		free(buffer);
 		content = tmp;
 	}
-	ft_add_token(origin, current, ft_create_token(WORD, content));
-	free(content);
+	if (ft_tokenise(content, single, origin, current) == -1)
+		return (-1);
 	return (i);
 }
 
@@ -75,4 +74,29 @@ char	*ft_regular(char *input, int *i)
 	content = ft_substr(input, *i, j - *i);
 	*i = j;
 	return (content);
+}
+
+char	*ft_process_word(char *input, int *i, int *single)
+{
+	if (input[*i] == '\'')
+	{
+		*single = 1;
+		return (ft_quote(input, i));
+	}
+	else if (input[*i] == '"')
+		return (ft_quote(input, i));
+	return (ft_regular(input, i));
+}
+
+int	ft_tokenise(char *word, int single, t_token **origin, t_token **current)
+{
+	t_token	*new;
+
+	new = ft_create_token(WORD, word);
+	if (!new)
+		return (-1);
+	new->quote_flag = single;
+	ft_add_token(origin, current, new);
+	free(word);
+	return (0);
 }

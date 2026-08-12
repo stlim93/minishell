@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 19:31:07 by cltan             #+#    #+#             */
-/*   Updated: 2026/08/12 07:07:01 by cltan            ###   ########.fr       */
+/*   Updated: 2026/08/12 08:04:43 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void	ft_minishell(t_shell *shell)
 		free(input);
 		if (!shell->token)
 			continue ;
-		// ft_expander(shell->token, shell);
+		ft_expander(shell->token, shell);
 		ft_print_token(shell->token);
 		ft_free_token(shell->token);
 		shell->token = NULL;
