@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 18:06:57 by cltan             #+#    #+#             */
-/*   Updated: 2026/08/12 06:52:17 by cltan            ###   ########.fr       */
+/*   Updated: 2026/08/12 07:04:12 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,7 @@ typedef struct s_shell
 
 extern int	g_signal;
 
+void	ft_minishell(t_shell *shell);
 void	handle_sig(int sig);
 void	init_signal(void);
 void	init_shell(t_shell *shell, char **envp);
