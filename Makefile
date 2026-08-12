@@ -6,7 +6,7 @@
 #    By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/21 19:35:44 by cltan             #+#    #+#              #
-#    Updated: 2026/08/11 09:06:58 by cltan            ###   ########.fr        #
+#    Updated: 2026/08/12 06:37:03 by cltan            ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -25,6 +25,7 @@ SRC_FILES	=	minishell.c \
 				signals.c \
 				error.c \
 				lexer.c \
+				lexer_word.c \
 				token.c \
 				utils.c \
 				free.c \

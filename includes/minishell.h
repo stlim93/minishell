@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 18:06:57 by cltan             #+#    #+#             */
-/*   Updated: 2026/08/11 09:17:03 by cltan            ###   ########.fr       */
+/*   Updated: 2026/08/12 06:52:17 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,8 @@ int		ft_isoperator(char c);
 int		ft_isspace(char c);
 int		ft_operator_token(char *input, int i, t_token **origin, t_token **current);
 int		ft_word_token(char *input, int i, t_token **origin, t_token **current);
-int		ft_quote_word(char *input, int i, t_token **origin, t_token **current);
+char	*ft_regular(char *input, int *i);
+char	*ft_quote(char *input, int *i);
 
 void	ft_print_token(t_token *token);
 
