@@ -6,7 +6,7 @@
 /*   By: stelim <stelim@student.42singapore.sg>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/05 13:32:30 by stelim            #+#    #+#             */
-/*   Updated: 2026/09/12 18:08:21 by stelim           ###   ########.fr       */
+/*   Updated: 2026/09/12 23:27:33 by stelim           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ t_cmd	*parse_command(t_parser *p)
 {
 	t_cmd	*cmd;
 
-	cmd = calloc(1, sizeof(t_cmd));
+	cmd = ft_calloc(1, sizeof(t_cmd));
 	while (p->cur && p->cur->type != PIPE)
 	{
 		if (p->cur->type == WORD)
