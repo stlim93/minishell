@@ -33,7 +33,7 @@ char	*ft_expand_word(char *original, t_shell *shell)
 
 	result = ft_strdup("");
 	i = 0;
-	while (original)
+	while (original[i])
 	{
 		if (original[i] != '$')
 		{
