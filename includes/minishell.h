@@ -6,7 +6,7 @@
 /*   By: stelim <stelim@student.42singapore.sg>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 18:06:57 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/12 23:15:38 by stelim           ###   ########.fr       */
+/*   Updated: 2026/09/13 00:21:42 by stelim           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,8 +95,8 @@ int		ft_tokenise(char *word, int single,
 			t_token **origin, t_token **current);
 char	*ft_regular(char *input, int *i);
 char	*ft_quote(char *input, int *i);
-void	ft_expander(t_token *token, t_shell *shell);
-char	*ft_append_char(char *str, char c);
+void	ft_expander(t_cmd *cmd, t_shell *shell);
+char	*ft_append_char(char *str, char *appendage);
 char	*ft_expand_word(char *string, t_shell *shell);
 char	*ft_expand_var(char *result, char *content, int *i, t_shell *shell);
 char	*ft_get_var(char *content, int *i);
@@ -121,5 +121,9 @@ t_cmd	*parse_pipeline(t_token *tokens);
 int		ft_isoperator(char c);
 int		ft_isspace(char c);
 char	*find_executable(char *bin, char *envp[]);
+
+// expander_utils.c
+void	ft_expand_cmd_redirs(t_cmd *cmd, t_shell *shell);
+void	ft_expand_cmd_args(t_cmd *cmd, t_shell *shell);
 
 #endif
