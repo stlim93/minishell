@@ -29,6 +29,7 @@ char	*find_executable(char *bin, char *envp[])
 	int		i;
 
 	i = 0;
+	path = NULL;
 	while (envp[i] != NULL)
 	{
 		if (ft_strncmp(envp[i], "PATH=", 5) == 0)

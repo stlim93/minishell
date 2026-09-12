@@ -3,23 +3,26 @@
 /*                                                        :::      ::::::::   */
 /*   expander_utils.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
+/*   By: stelim <stelim@student.42singapore.sg>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/12 08:11:11 by cltan             #+#    #+#             */
-/*   Updated: 2026/08/12 08:59:06 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/13 00:20:43 by stelim           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/minishell.h"
 
-char	*ft_append_char(char *str, char c)
+char	*ft_append_char(char *str, char *appendage)
 {
-	char	tmp[2];
 	char	*new;
+	int		strlen;
+	int		appendage_len;
 
-	tmp[0] = c;
-	tmp[1] = '\0';
-	new = ft_strjoin(str, tmp);
+	strlen = ft_strlen(str);
+	appendage_len = ft_strlen(appendage);
+	new = malloc(strlen + appendage_len + 1);
+	ft_strlcpy(new, str, strlen);
+	ft_strlcat(new, appendage, strlen);
 	free(str);
 	return (new);
 }
@@ -34,4 +37,31 @@ char	*ft_exit_var(char *result, int status)
 	free(result);
 	free(value);
 	return (tmp);
+}
+
+void	ft_expand_cmd_args(t_cmd *cmd, t_shell *shell)
+{
+	int	i;
+
+	i = 0;
+	while (i < cmd->argc)
+	{
+		cmd->argv[i] = ft_append_char(strdup(""), ft_expand_word(cmd->argv[i], shell));
+		i++;
+	}
+}
+
+void	ft_expand_cmd_redirs(t_cmd *cmd, t_shell *shell)
+{
+	t_redir	*r;
+	char	*expanded;
+
+	r = cmd->redirs;
+	while (r)
+	{
+		expanded = ft_expand_word(r->target, shell);
+		free(r->target);
+		r->target = expanded;
+		r = r->next;
+	}
 }
