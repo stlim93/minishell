@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expander.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
+/*   By: stelim <stelim@student.42singapore.sg>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/12 06:58:28 by cltan             #+#    #+#             */
-/*   Updated: 2026/08/12 08:55:18 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/12 20:04:46 by stelim           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,25 +22,26 @@ void	ft_expander(t_token *token, t_shell *shell)
 	}
 }
 
-void	ft_expand_word(t_token *token, t_shell *shell)
+// void	ft_expand_word(t_token *token, t_shell *shell)
+char	*ft_expand_word(char *original, t_shell *shell)
 {
 	char	*result;
 	int		i;
 
 	result = ft_strdup("");
 	i = 0;
-	while ((token->content)[i])
+	while (original[i])
 	{
-		if ((token->content)[i] != '$')
+		if (original[i] != '$')
 		{
-			result = ft_append_char(result, (token->content)[i]);
+			result = ft_append_char(result, original[i]);
 			i++;
 		}
 		else
-			result = ft_expand_var(result, token->content, &i, shell);
+			result = ft_expand_var(result, original, &i, shell);
 	}
-	free(token->content);
-	token->content = result;
+	free(original);
+	return (result);
 }
 
 char	*ft_expand_var(char *result, char *content, int *i, t_shell *shell)
