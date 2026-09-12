@@ -6,19 +6,21 @@
 /*   By: stelim <stelim@student.42singapore.sg>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/12 06:58:28 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/12 20:04:46 by stelim           ###   ########.fr       */
+/*   Updated: 2026/09/12 23:30:23 by stelim           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/minishell.h"
 
-void	ft_expander(t_token *token, t_shell *shell)
+void	ft_expander(t_cmd *cmd, t_shell *shell)
 {
-	while (token)
+	int	i;
+
+	i = 0;
+	while (i < cmd->argc)
 	{
-		if (token->type == WORD && !(token->quote_flag))
-			ft_expand_word(token, shell);
-		token = token->next;
+		cmd->argv[i] = ft_append_char(strdup(""), ft_expand_word(cmd->argv[i], shell));
+		i++;
 	}
 }
 
