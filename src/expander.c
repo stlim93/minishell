@@ -6,21 +6,22 @@
 /*   By: stelim <stelim@student.42singapore.sg>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/12 06:58:28 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/12 23:30:23 by stelim           ###   ########.fr       */
+/*   Updated: 2026/09/13 00:23:15 by stelim           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/minishell.h"
 
-void	ft_expander(t_cmd *cmd, t_shell *shell)
+void	ft_expander(t_cmd *cmd_list, t_shell *shell)
 {
-	int	i;
+	t_cmd	*cmd;
 
-	i = 0;
-	while (i < cmd->argc)
+	cmd = cmd_list;
+	while (cmd)
 	{
-		cmd->argv[i] = ft_append_char(strdup(""), ft_expand_word(cmd->argv[i], shell));
-		i++;
+		ft_expand_cmd_args(cmd, shell);
+		ft_expand_cmd_redirs(cmd, shell);
+		cmd = cmd->next;
 	}
 }
 
@@ -32,11 +33,11 @@ char	*ft_expand_word(char *original, t_shell *shell)
 
 	result = ft_strdup("");
 	i = 0;
-	while (original[i])
+	while (original)
 	{
 		if (original[i] != '$')
 		{
-			result = ft_append_char(result, original[i]);
+			result = ft_append_char(result, original);
 			i++;
 		}
 		else

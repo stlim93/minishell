@@ -6,7 +6,7 @@
 /*   By: stelim <stelim@student.42singapore.sg>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 19:31:07 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/12 19:22:27 by stelim           ###   ########.fr       */
+/*   Updated: 2026/09/12 23:18:13 by stelim           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,8 +34,8 @@ void	ft_minishell(t_shell *shell)
 		if (!shell->token)
 			continue ;
 		cmds = parse_pipeline(shell->token);
-		// expand_pipeline(cmds)
-		ft_expander(shell->token, shell);
+		// expand_pipeline(cmds);
+		ft_expander(cmds, shell);
 		ft_print_token(shell->token);
 		ft_free_token(shell->token);
 		shell->token = NULL;
@@ -52,6 +52,7 @@ int	main(int ac, char **av, char **envp)
 	init_signal();
 	init_shell(&shell, envp);
 	ft_minishell(&shell);
-	rl_clear_history();
+	// rl_clear_history();
+	clear_history();
 	return (0);
 }
