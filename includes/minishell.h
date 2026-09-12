@@ -6,7 +6,7 @@
 /*   By: stelim <stelim@student.42singapore.sg>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 18:06:57 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/12 23:14:43 by stelim           ###   ########.fr       */
+/*   Updated: 2026/09/12 23:15:38 by stelim           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,7 +97,7 @@ char	*ft_regular(char *input, int *i);
 char	*ft_quote(char *input, int *i);
 void	ft_expander(t_token *token, t_shell *shell);
 char	*ft_append_char(char *str, char c);
-char	*ft_expand_word(t_token *token, t_shell *shell);
+char	*ft_expand_word(char *string, t_shell *shell);
 char	*ft_expand_var(char *result, char *content, int *i, t_shell *shell);
 char	*ft_get_var(char *content, int *i);
 char	*ft_var_value(char *search, char **envp);
