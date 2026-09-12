@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
+/*   By: stelim <stelim@student.42singapore.sg>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 18:06:57 by cltan             #+#    #+#             */
-/*   Updated: 2026/08/12 09:12:23 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/12 18:48:46 by stelim           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@
 # include <readline/readline.h>
 # include <readline/history.h>
 
+//  Define token enumeration
 typedef enum e_token_type
 {
 	WORD,
@@ -35,6 +36,7 @@ typedef enum e_token_type
 	APPEND,
 }	t_token_type;
 
+// Token structure. Linked list
 typedef struct s_token
 {
 	t_token_type	type;
@@ -50,6 +52,30 @@ typedef struct s_shell
 	t_token	*token;
 }	t_shell;
 
+// Parser: Redirection
+typedef struct s_redir
+{
+	t_token_type	type;
+	char			*target;
+	struct s_redir	*next;
+}	t_redir;
+
+// Parser: Command struct
+typedef struct s_cmd
+{
+	char			**argv;	// raw until expansion runs, final after
+	int				argc;
+	t_redir			*redirs;
+	struct s_cmd	*next;	// next command in the pipeline
+}	t_cmd;
+
+// Parser:
+typedef struct s_parser
+{
+	t_token		*cur;	// current node in the token linked list
+	int			error;
+}	t_parser;
+
 extern int	g_signal;
 
 void	ft_minishell(t_shell *shell);
@@ -61,8 +87,6 @@ void	ft_free_token(t_token *token);
 void	ft_add_token(t_token **origin, t_token **current, t_token *new);
 t_token	*ft_create_token(t_token_type	type, char *content);
 t_token	*ft_lexer(char *input);
-int		ft_isoperator(char c);
-int		ft_isspace(char c);
 int		ft_operator_token(char *input, int i,
 			t_token **origin, t_token **current);
 int		ft_word_token(char *input, int i, t_token **origin, t_token **current);
@@ -80,5 +104,22 @@ char	*ft_var_value(char *search, char **envp);
 char	*ft_exit_var(char *result, int status);
 
 void	ft_print_token(t_token *token);
+
+// parser_utils.c
+void	next_token(t_parser *p);
+void	cmd_add_arg(t_cmd *cmd, char *raw_word);
+void	cmd_add_redir(t_cmd *cmd, t_redir *r);
+t_redir	*new_redir(t_token_type type, char *target);
+
+// parser.c
+int		parse_redir(t_parser *p, t_cmd *cmd);
+t_cmd	*parse_command(t_parser *p);
+t_cmd	*parse_pipe_tail(t_parser *p, t_cmd *tail);
+t_cmd	*parse_pipeline(t_token *tokens);
+
+// utils.c
+int		ft_isoperator(char c);
+int		ft_isspace(char c);
+char	*find_executable(char *bin, char *envp[]);
 
 #endif
