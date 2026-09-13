@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   executor.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: stelim <stelim@student.42.fr>              +#+  +:+       +#+        */
+/*   By: stelim <stelim@student.42singapore.sg>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 11:56:10 by stelim            #+#    #+#             */
-/*   Updated: 2026/09/13 17:07:32 by stelim           ###   ########.fr       */
+/*   Updated: 2026/09/13 23:37:51 by stelim           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -202,10 +202,10 @@ static pid_t	*ft_fork(t_cmd *cmds, t_shell *shell, int n)
 		if (fd_in != STDIN_FILENO)
 			close(fd_in);
 		if (cmds->next)
-        {
-            close(fd[1]);
-            fd_in = fd[0];
-        }
+		{
+			close(fd[1]);
+			fd_in = fd[0];
+		}
 		cmds = cmds->next;
 		pos++;
 	}
