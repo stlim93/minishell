@@ -127,7 +127,6 @@ int	ft_apply_redir(t_redir *r)
 	int	is_input;
 
 	fd = ft_get_redir_fd(r);
-	printf("<{%d}>\n", fd);
 	if (fd < 0)
 		return (-1);
 	is_input = (r->type == DIR_IN || r->type == DELIMITER);
