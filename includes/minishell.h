@@ -6,7 +6,7 @@
 /*   By: stelim <stelim@student.42singapore.sg>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 18:06:57 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/13 00:21:42 by stelim           ###   ########.fr       */
+/*   Updated: 2026/09/13 12:28:26 by stelim           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -120,10 +120,13 @@ t_cmd	*parse_pipeline(t_token *tokens);
 // utils.c
 int		ft_isoperator(char c);
 int		ft_isspace(char c);
-char	*find_executable(char *bin, char *envp[]);
+char	*find_executable(char *bin, t_shell *shell);
 
 // expander_utils.c
 void	ft_expand_cmd_redirs(t_cmd *cmd, t_shell *shell);
 void	ft_expand_cmd_args(t_cmd *cmd, t_shell *shell);
+
+// executor.c
+void	ft_execute(t_cmd *cmds, t_shell *shell);
 
 #endif
