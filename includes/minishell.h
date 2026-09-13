@@ -113,6 +113,7 @@ t_redir	*new_redir(t_token_type type, char *target);
 
 // parser.c
 int		parse_redir(t_parser *p, t_cmd *cmd);
+int		ft_is_redir(t_token_type type);
 t_cmd	*parse_command(t_parser *p);
 t_cmd	*parse_pipe_tail(t_parser *p, t_cmd *tail);
 t_cmd	*parse_pipeline(t_token *tokens);
