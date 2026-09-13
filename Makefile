@@ -6,7 +6,7 @@
 #    By: stelim <stelim@student.42singapore.sg>     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/21 19:35:44 by cltan             #+#    #+#              #
-#    Updated: 2026/09/13 00:25:06 by stelim           ###   ########.fr        #
+#    Updated: 2026/09/13 12:39:54 by stelim           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -19,26 +19,15 @@ HEADER		=	includes/minishell.h
 LIBFT_DIR	= libft
 LIBFT		= $(LIBFT_DIR)/libft.a
 
-SRC_DIR		=	src
-SRC_FILES	=	minishell.c \
-				init.c \
-				signals.c \
-				error.c \
-				lexer.c \
-				lexer_word.c \
-				token.c \
-				expander.c \
-				expander_utils.c \
-				utils.c \
-				free.c \
-				parser_utils.c \
-				parser.c \
-				debug_test.c
+SRC_DIR		:=	src
+SRC_FILES	=	$(shell find $(SRC_DIR) -name "*.c")
 
-OBJ_FILES	=	$(addprefix $(SRC_DIR)/, $(SRC_FILES:%.c=%.o))
+OBJ_DIR		:=		obj
+OBJ_FILES	=	$(patsubst $(SRC_DIR)/%.c, $(OBJ_DIR)/%.o, $(SRC_FILES))
 
-$(SRC_DIR)/%.o: $(SRC_DIR)/%.c $(HEADER)
-	$(COMPILER) $(CFLAGS) -c $< -o $@
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
+	@mkdir -p $(@D)
+	$(CC) $(CFLAGS) -c $< -o $@
 
 .PHONY : all clean fclean re
 
