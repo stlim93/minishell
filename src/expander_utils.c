@@ -20,7 +20,7 @@ char	*ft_append_char(char *str, char *appendage)
 
 	strlen = ft_strlen(str);
 	appendage_len = ft_strlen(appendage);
-	new = malloc(strlen + appendage_len + 1);
+	new = ft_calloc(strlen + appendage_len + 1, sizeof(char));
 	ft_strlcpy(new, str, strlen);
 	ft_strlcat(new, appendage, strlen + appendage_len + 1);
 	free(str);
