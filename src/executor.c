@@ -6,7 +6,7 @@
 /*   By: stelim <stelim@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 11:56:10 by stelim            #+#    #+#             */
-/*   Updated: 2026/09/13 16:31:33 by stelim           ###   ########.fr       */
+/*   Updated: 2026/09/13 17:07:32 by stelim           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -127,6 +127,7 @@ int	ft_apply_redir(t_redir *r)
 	int	is_input;
 
 	fd = ft_get_redir_fd(r);
+	printf("<{%d}>\n", fd);
 	if (fd < 0)
 		return (-1);
 	is_input = (r->type == DIR_IN || r->type == DELIMITER);
@@ -157,6 +158,8 @@ static void	ft_exec_child(t_cmd *cmds, int input_fd, int output_fd, t_shell *she
 
 	ft_join_children(input_fd, output_fd);
 	ft_redirect(cmds);
+	if (cmds->argc == 0)
+		exit(0);
 	path = ft_find_executable(cmds->argv[0], shell);
 	if (!path)
 	{
