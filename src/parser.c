@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: stelim <stelim@student.42singapore.sg>     +#+  +:+       +#+        */
+/*   By: stelim <stelim@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/05 13:32:30 by stelim            #+#    #+#             */
-/*   Updated: 2026/09/12 23:27:33 by stelim           ###   ########.fr       */
+/*   Updated: 2026/09/13 17:41:52 by stelim           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ t_cmd	*parse_command(t_parser *p)
 	t_cmd	*cmd;
 
 	cmd = ft_calloc(1, sizeof(t_cmd));
-	while (p->cur && p->cur->type != PIPE)
+	while (p->cur && (p->cur->type == WORD || ft_is_redir(p->cur->type)))
 	{
 		if (p->cur->type == WORD)
 		{
