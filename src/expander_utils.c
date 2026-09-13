@@ -6,7 +6,7 @@
 /*   By: stelim <stelim@student.42singapore.sg>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/12 08:11:11 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/13 00:20:43 by stelim           ###   ########.fr       */
+/*   Updated: 2026/09/13 13:59:08 by stelim           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ char	*ft_append_char(char *str, char *appendage)
 	appendage_len = ft_strlen(appendage);
 	new = malloc(strlen + appendage_len + 1);
 	ft_strlcpy(new, str, strlen);
-	ft_strlcat(new, appendage, strlen + appendage_len);
+	ft_strlcat(new, appendage, strlen + appendage_len + 1);
 	free(str);
 	return (new);
 }
@@ -46,7 +46,8 @@ void	ft_expand_cmd_args(t_cmd *cmd, t_shell *shell)
 	i = 0;
 	while (i < cmd->argc)
 	{
-		cmd->argv[i] = ft_append_char(strdup(""), ft_expand_word(cmd->argv[i], shell));
+		cmd->argv[i] = ft_append_char(strdup(""),
+				ft_expand_word(cmd->argv[i], shell));
 		i++;
 	}
 }
