@@ -25,7 +25,6 @@ void	ft_expander(t_cmd *cmd_list, t_shell *shell)
 	}
 }
 
-// void	ft_expand_word(t_token *token, t_shell *shell)
 char	*ft_expand_word(char *original, t_shell *shell)
 {
 	char	*result;
@@ -37,7 +36,7 @@ char	*ft_expand_word(char *original, t_shell *shell)
 		result = ft_append_char(result, original);
 	else
 		result = ft_expand_var(result, original, &i, shell);
-	free(original);
+	// free(original);
 	return (result);
 }
 
