@@ -6,7 +6,7 @@
 /*   By: stelim <stelim@student.42singapore.sg>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/12 06:58:28 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/13 00:23:15 by stelim           ###   ########.fr       */
+/*   Updated: 2026/09/13 13:55:45 by stelim           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,16 +33,10 @@ char	*ft_expand_word(char *original, t_shell *shell)
 
 	result = ft_strdup("");
 	i = 0;
-	while (original[i])
-	{
-		if (original[i] != '$')
-		{
-			result = ft_append_char(result, original);
-			i++;
-		}
-		else
-			result = ft_expand_var(result, original, &i, shell);
-	}
+	if (original[i] != '$')
+		result = ft_append_char(result, original);
+	else
+		result = ft_expand_var(result, original, &i, shell);
 	free(original);
 	return (result);
 }
