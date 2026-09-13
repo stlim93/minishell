@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: stelim <stelim@student.42.fr>              +#+  +:+       +#+        */
+/*   By: stelim <stelim@student.42singapore.sg>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/05 13:32:30 by stelim            #+#    #+#             */
-/*   Updated: 2026/09/13 17:41:52 by stelim           ###   ########.fr       */
+/*   Updated: 2026/09/13 23:28:26 by stelim           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,8 @@ int	parse_redir(t_parser *p, t_cmd *cmd)
 {
 	t_token_type	op;
 
-	next_token(p);
 	op = p->cur->type;
+	next_token(p);
 	if (!p->cur || p->cur->type != WORD)
 	{
 		fprintf(stderr, "syntax error near unexpected token\n");
