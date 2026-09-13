@@ -36,7 +36,6 @@ char	*ft_expand_word(char *original, t_shell *shell)
 		result = ft_append_char(result, original);
 	else
 		result = ft_expand_var(result, original, &i, shell);
-	// free(original);
 	return (result);
 }
 
