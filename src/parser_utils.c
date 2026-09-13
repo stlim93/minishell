@@ -58,7 +58,7 @@ t_redir	*new_redir(t_token_type type, char *target)
 
 	r = malloc(sizeof(t_redir));
 	r->type = type;
-	r->target = strdup(target);
+	r->target = ft_strdup(target);
 	r->next = NULL;
 	return (r);
 }
