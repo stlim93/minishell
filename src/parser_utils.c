@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: stelim <stelim@student.42singapore.sg>     +#+  +:+       +#+        */
+/*   By: stelim <stelim@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 17:29:01 by stelim            #+#    #+#             */
-/*   Updated: 2026/09/12 18:07:01 by stelim           ###   ########.fr       */
+/*   Updated: 2026/09/13 17:46:07 by stelim           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,14 @@ void	next_token(t_parser *p)
 {
 	if (p->cur)
 		p->cur = p->cur->next;
+}
+
+int	ft_is_redir(t_token_type type)
+{
+	if (type == DIR_IN || type == DIR_OUT
+		|| type == DELIMITER || type == APPEND)
+		return (1);
+	return (0);
 }
 
 void	cmd_add_arg(t_cmd *cmd, char *raw_word)
