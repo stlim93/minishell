@@ -58,3 +58,23 @@ int	ft_open_output_file(char *target, int extra_flags)
 		perror(target);
 	return (fd);
 }
+
+int	ft_fork_loop(t_cmd *cmds, pid_t *pids, int fd_in, t_shell *shell)
+{
+	int	fd[2];
+
+	if (cmds->next)
+		pipe(fd);
+	if (cmds->next)
+		*pids = ft_fork_child(cmds, fd_in, fd[1], shell);
+	else
+		*pids = ft_fork_child(cmds, fd_in, STDOUT_FILENO, shell);
+	if (fd_in != STDIN_FILENO)
+		close(fd_in);
+	if (cmds->next)
+	{
+		close(fd[1]);
+		return (fd[0]);
+	}
+	return (STDIN_FILENO);
+}
