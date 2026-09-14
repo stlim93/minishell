@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   executor.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
+/*   By: steve <steve@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 11:56:10 by stelim            #+#    #+#             */
-/*   Updated: 2026/09/14 08:26:23 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/14 23:52:26 by steve            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/minishell.h"
 
-static void	ft_exec_child(t_cmd *cmds, int in, int out, t_shell *shell)
+void	ft_exec_child(t_cmd *cmds, int in, int out, t_shell *shell)
 {
 	char	*path;
 
@@ -31,21 +31,41 @@ static void	ft_exec_child(t_cmd *cmds, int in, int out, t_shell *shell)
 	exit(126);
 }
 
-static int	ft_fork_child(t_cmd *cmds, int input_fd, int output_fd, t_shell *shell)
+static int	ft_fork_child(t_cmd *cmds, int in, int out, t_shell *shell)
 {
 	pid_t	pid;
 
 	pid = fork();
 	if (pid == 0)
-		ft_exec_child(cmds, input_fd, output_fd, shell);
+		ft_exec_child(cmds, in, out, shell);
 	return (pid);
+}
+
+
+int	ft_fork_loop(t_cmd * cmds, pid_t *pids, int fd_in, t_shell *shell)
+{
+	int	fd[2];
+
+	if (cmds->next)
+		pipe(fd);
+	if (cmds->next)
+		*pids = ft_fork_child(cmds, fd_in, fd[1], shell);
+	else
+		*pids = ft_fork_child(cmds, fd_in, STDOUT_FILENO, shell);
+	if (fd_in != STDIN_FILENO)
+		close(fd_in);
+	if (cmds->next)
+	{
+		close(fd[1]);
+		return (fd[0]);
+	}
+	return (STDIN_FILENO);
 }
 
 static pid_t	*ft_fork(t_cmd *cmds, t_shell *shell, int n)
 {
 	pid_t	*pids;
 	int		fd_in;
-	int		fd[2];
 	int		pos;
 
 	pids = malloc(sizeof(pid_t) * n);
@@ -53,19 +73,7 @@ static pid_t	*ft_fork(t_cmd *cmds, t_shell *shell, int n)
 	pos = 0;
 	while (cmds)
 	{
-		if (cmds->next)
-			pipe(fd);
-		if (cmds->next)
-			pids[pos] = ft_fork_child(cmds, fd_in, fd[1], shell);
-		else
-			pids[pos] = ft_fork_child(cmds, fd_in, STDOUT_FILENO, shell);
-		if (fd_in != STDIN_FILENO)
-			close(fd_in);
-		if (cmds->next)
-		{
-			close(fd[1]);
-			fd_in = fd[0];
-		}
+		fd_in = ft_fork_loop(cmds, &(pids[pos]), fd_in, shell);
 		cmds = cmds->next;
 		pos++;
 	}
