@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: stelim <stelim@student.42singapore.sg>     +#+  +:+       +#+        */
+/*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 18:06:57 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/13 13:54:04 by stelim           ###   ########.fr       */
+/*   Updated: 2026/09/14 08:21:03 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -121,6 +121,7 @@ t_cmd	*parse_pipeline(t_token *tokens);
 // utils.c
 int		ft_isoperator(char c);
 int		ft_isspace(char c);
+int		ft_isnumeric(char *s);
 char	*ft_find_executable(char *bin, t_shell *shell);
 
 // expander_utils.c
@@ -129,5 +130,12 @@ void	ft_expand_cmd_args(t_cmd *cmd, t_shell *shell);
 
 // executor.c
 void	ft_execute(t_cmd *cmds, t_shell *shell);
+
+//built.c
+int		ft_builtin(t_cmd *cmd);
+int		ft_run_builtin(t_cmd *cmd, t_shell *shell);
+int		ft_pwd(void);
+int		ft_env(char **envp);
+int		ft_exit(t_cmd *cmd, t_shell *shell);
 
 #endif
