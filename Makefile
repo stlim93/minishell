@@ -22,6 +22,8 @@ LIBFT		=	$(LIBFT_DIR)/libft.a
 SRC_DIR		:=	src
 SRC_FILES	=	src/error.c \
 				src/executor.c \
+				src/executor_redir.c \
+				src/executor_utils.c \
 				src/expander.c \
 				src/expander_utils.c \
 				src/free.c \
