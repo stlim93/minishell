@@ -31,7 +31,7 @@ void	ft_exec_child(t_cmd *cmds, int in, int out, t_shell *shell)
 	exit(126);
 }
 
-static int	ft_fork_child(t_cmd *cmds, int in, int out, t_shell *shell)
+int	ft_fork_child(t_cmd *cmds, int in, int out, t_shell *shell)
 {
 	pid_t	pid;
 
