@@ -6,7 +6,7 @@
 #    By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/21 19:35:44 by cltan             #+#    #+#              #
-#    Updated: 2026/09/14 04:16:30 by cltan            ###   ########.fr        #
+#    Updated: 2026/09/14 08:18:00 by cltan            ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -20,8 +20,7 @@ LIBFT_DIR	=	libft
 LIBFT		=	$(LIBFT_DIR)/libft.a
 
 SRC_DIR		:=	src
-SRC_FILES	=	src/minishell.c \
-				src/error.c \
+SRC_FILES	=	src/error.c \
 				src/executor.c \
 				src/expander.c \
 				src/expander_utils.c \
@@ -29,11 +28,13 @@ SRC_FILES	=	src/minishell.c \
 				src/init.c \
 				src/lexer.c \
 				src/lexer_word.c \
+				src/minishell.c \
 				src/parser.c \
 				src/parser_utils.c \
 				src/signals.c \
 				src/token.c \
 				src/utils.c \
+				src/builtin.c \
 				src/debug_test.c
 
 OBJ_DIR		:=	obj

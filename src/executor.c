@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   executor.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: stelim <stelim@student.42singapore.sg>     +#+  +:+       +#+        */
+/*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 11:56:10 by stelim            #+#    #+#             */
-/*   Updated: 2026/09/13 23:37:51 by stelim           ###   ########.fr       */
+/*   Updated: 2026/09/14 08:26:23 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -239,6 +239,11 @@ void	ft_execute(t_cmd *cmds, t_shell *shell)
 	int		n_cmds;
 	pid_t	*pids;
 
+	if (!cmds->next && ft_builtin(cmds))
+	{
+		shell->exit_status = ft_run_builtin(cmds, shell);
+		return ;
+	}
 	n_cmds = ft_cnt_cmds(cmds);
 	pids = ft_fork(cmds, shell, n_cmds);
 	shell->exit_status = ft_wait_children(pids, n_cmds);

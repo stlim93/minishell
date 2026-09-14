@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: stelim <stelim@student.42singapore.sg>     +#+  +:+       +#+        */
+/*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 07:50:05 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/13 13:54:09 by stelim           ###   ########.fr       */
+/*   Updated: 2026/09/14 06:48:53 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,22 @@ int	ft_isoperator(char c)
 int	ft_isspace(char c)
 {
 	return (c == ' ' || c == '\t' || c == '\n');
+}
+
+int	ft_isnumeric(char *s)
+{
+	int	i;
+
+	i = 0;
+	if (s[i] == '-' || s[i] == '+')
+		i++;
+	while(s[i])
+	{
+		if (!ft_isdigit(s[i]))
+			return (0);
+		i++;
+	}
+	return (1);
 }
 
 char	*ft_return_path(char **paths, char *bin)
