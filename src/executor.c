@@ -95,6 +95,7 @@ int	ft_heredoc(char *delimiter)
 	delim_len = ft_strlen(delimiter);
 	while (1)
 	{
+		write(2, ">", 1);
 		line = ft_read_line(STDIN_FILENO);
 		if (!line || ft_strncmp(line, delimiter, delim_len) == 0)
 		{
