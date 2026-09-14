@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 18:06:57 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/14 08:21:03 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/14 09:00:23 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -134,8 +134,11 @@ void	ft_execute(t_cmd *cmds, t_shell *shell);
 //built.c
 int		ft_builtin(t_cmd *cmd);
 int		ft_run_builtin(t_cmd *cmd, t_shell *shell);
+
+//built_cmd.c
 int		ft_pwd(void);
 int		ft_env(char **envp);
 int		ft_exit(t_cmd *cmd, t_shell *shell);
+int		ft_echo(t_cmd *cmd);
 
 #endif
