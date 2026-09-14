@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/14 08:45:57 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/14 09:08:46 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/14 11:33:32 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,5 +83,32 @@ int	ft_echo(t_cmd *cmd)
 	}
 	if (nl)
 		ft_putstr_fd("\n", 1);
+	return (0);
+}
+
+int	ft_cd(t_cmd *cmd, t_shell *shell)
+{
+	char	*path;
+	char	*old_pwd;
+	char	*new_pwd;
+
+	if (cmd->argc == 1)
+		path = ft_home_value("HOME", shell->envp);
+	else
+		path = cmd->argv[1];
+	if (!path)
+		return (ft_putstr_fd("minishell: cd: HOME not set\n", 2), 1);
+	old_pwd = getcwd(NULL, 0);
+	if (chdir(path) == -1)
+	{
+		perror("minishell: cd");
+		free(old_pwd);
+		return (1);
+	}
+	new_pwd = getcwd(NULL, 0);
+	ft_update_envp(shell->envp, "OLDPWD=", old_pwd);
+	ft_update_envp(shell->envp, "PWD=", new_pwd);
+	free(old_pwd);
+	free(new_pwd);
 	return (0);
 }
