@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: stelim <stelim@student.42singapore.sg>     +#+  +:+       +#+        */
+/*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 19:31:07 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/13 14:01:24 by stelim           ###   ########.fr       */
+/*   Updated: 2026/09/14 06:07:36 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,10 +22,12 @@ void	ft_minishell(t_shell *shell)
 		input = readline("minishell$ ");
 		if (!input)
 			break ;
-		if (ft_strncmp(input, "exit", 4) == 0)
+		if (g_signal == SIGINT)
 		{
+			g_signal = 0;
+			shell->exit_status = 130;
 			free(input);
-			break ;
+			continue ;
 		}
 		if (*input)
 			add_history(input);
@@ -50,7 +52,6 @@ int	main(int ac, char **av, char **envp)
 	init_signal();
 	init_shell(&shell, envp);
 	ft_minishell(&shell);
-	// rl_clear_history();
 	clear_history();
 	return (0);
 }
