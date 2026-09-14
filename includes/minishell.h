@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 18:06:57 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/14 11:34:08 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/14 13:33:27 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -142,8 +142,16 @@ int		ft_exit(t_cmd *cmd, t_shell *shell);
 int		ft_echo(t_cmd *cmd);
 int		ft_cd(t_cmd *cmd, t_shell *shell);
 
+//builtin_cmd_2.c
+int		ft_unset(t_cmd *cmd, t_shell *shell);
+int		ft_export(t_cmd *cmd, t_shell *shell);
+void	ft_set_env(char *arg, t_shell *shell);
+
 //builtin_utils.c
-void	ft_update_envp(char **envp, char *key, char *value);
+void	ft_update_env(char **envp, char *key, char *value);
 char	*ft_home_value(char *home, char **envp);
+int		ft_var_exists(char **envp, char *key);
+void	ft_add_env(t_shell *shell, char *key, char *value);
+void	ft_remove_env(char *arg, t_shell *shell);
 
 #endif

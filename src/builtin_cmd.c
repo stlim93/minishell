@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/14 08:45:57 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/14 11:33:32 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/14 13:07:18 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int	ft_pwd(void)
 
 	cwd = getcwd(NULL, 0);
 	if (!cwd)
-		return (0);
+		return (1);
 	ft_putstr_fd(cwd, 1);
 	ft_putstr_fd("\n", 1);
 	free(cwd);
@@ -106,8 +106,8 @@ int	ft_cd(t_cmd *cmd, t_shell *shell)
 		return (1);
 	}
 	new_pwd = getcwd(NULL, 0);
-	ft_update_envp(shell->envp, "OLDPWD=", old_pwd);
-	ft_update_envp(shell->envp, "PWD=", new_pwd);
+	ft_update_env(shell->envp, "OLDPWD=", old_pwd);
+	ft_update_env(shell->envp, "PWD=", new_pwd);
 	free(old_pwd);
 	free(new_pwd);
 	return (0);
