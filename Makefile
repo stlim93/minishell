@@ -6,7 +6,7 @@
 #    By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/21 19:35:44 by cltan             #+#    #+#              #
-#    Updated: 2026/09/14 08:18:00 by cltan            ###   ########.fr        #
+#    Updated: 2026/09/14 09:00:53 by cltan            ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -35,6 +35,7 @@ SRC_FILES	=	src/error.c \
 				src/token.c \
 				src/utils.c \
 				src/builtin.c \
+				src/builtin_cmd.c \
 				src/debug_test.c
 
 OBJ_DIR		:=	obj
