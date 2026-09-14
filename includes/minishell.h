@@ -131,6 +131,15 @@ void	ft_expand_cmd_args(t_cmd *cmd, t_shell *shell);
 // executor.c
 void	ft_execute(t_cmd *cmds, t_shell *shell);
 
+// executor_utils.c
+int		ft_cnt_cmds(t_cmd *cmds);
+void	ft_join_children(int input_fd, int output_fd);
+int		ft_open_input_file(char *target);
+int		ft_open_output_file(char *target, int extra_flags);
+
+// executor_redir.c
+void	ft_redirect(t_cmd *cmds);
+
 //builtin.c
 int		ft_builtin(t_cmd *cmd);
 int		ft_run_builtin(t_cmd *cmd, t_shell *shell);
