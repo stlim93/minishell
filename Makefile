@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: stelim <stelim@student.42singapore.sg>     +#+  +:+       +#+         #
+#    By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/21 19:35:44 by cltan             #+#    #+#              #
-#    Updated: 2026/09/13 12:39:54 by stelim           ###   ########.fr        #
+#    Updated: 2026/09/14 03:52:41 by cltan            ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,16 +16,30 @@ COMPILER	=	cc
 CFLAGS		=	-Wall -Wextra -Werror -I includes -I .
 HEADER		=	includes/minishell.h
 
-LIBFT_DIR	= libft
-LIBFT		= $(LIBFT_DIR)/libft.a
+LIBFT_DIR	=	libft
+LIBFT		=	$(LIBFT_DIR)/libft.a
 
 SRC_DIR		:=	src
-SRC_FILES	=	$(shell find $(SRC_DIR) -name "*.c")
+SRC_FILES	=	src/error.c \
+				src/executor.c \
+				src/expander.c \
+				src/expander_utils.c \
+				src/free.c \
+				src/init.c \
+				src/lexer.c \
+				src/lexer_word.c \
+				src/minishell.c \
+				src/parser.c \
+				src/parser_utils.c \
+				src/signals.c \
+				src/token.c \
+				src/utils.c \
+				src/debug_test.c
 
-OBJ_DIR		:=		obj
+OBJ_DIR		:=	obj
 OBJ_FILES	=	$(patsubst $(SRC_DIR)/%.c, $(OBJ_DIR)/%.o, $(SRC_FILES))
 
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
+$(OBJ_DIR)/%.o:	$(SRC_DIR)/%.c
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) -c $< -o $@
 
@@ -41,6 +55,7 @@ $(NAME): $(OBJ_FILES) $(LIBFT)
 
 clean:
 	rm -f $(OBJ_FILES)
+	rm -rf $(OBJ_DIR)
 	$(MAKE) clean -C $(LIBFT_DIR)
 
 fclean: clean
