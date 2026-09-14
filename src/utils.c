@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 07:50:05 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/14 06:48:53 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/14 11:38:20 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ int	ft_isnumeric(char *s)
 	i = 0;
 	if (s[i] == '-' || s[i] == '+')
 		i++;
-	while(s[i])
+	while (s[i])
 	{
 		if (!ft_isdigit(s[i]))
 			return (0);
