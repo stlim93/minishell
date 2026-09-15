@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 18:06:57 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/14 13:33:27 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/15 07:53:22 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,6 +79,7 @@ typedef struct s_parser
 extern int	g_signal;
 
 void	ft_minishell(t_shell *shell);
+void	ft_process(t_shell *shell, char *input);
 void	handle_sig(int sig);
 void	init_signal(void);
 void	init_shell(t_shell *shell, char **envp);
@@ -102,8 +103,6 @@ char	*ft_expand_var(char *result, char *content, int *i, t_shell *shell);
 char	*ft_get_var(char *content, int *i);
 char	*ft_var_value(char *search, char **envp);
 char	*ft_exit_var(char *result, int status);
-
-void	ft_print_token(t_token *token);
 
 // parser_utils.c
 void	next_token(t_parser *p);

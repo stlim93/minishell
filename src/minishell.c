@@ -6,16 +6,29 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 19:31:07 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/14 11:38:36 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/15 07:52:07 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/minishell.h"
 
+void	ft_process(t_shell *shell, char *input)
+{
+	t_cmd	*cmds;
+
+	shell->token = ft_lexer(input);
+	if (!shell->token)
+		return ;
+	cmds = parse_pipeline(shell->token);
+	ft_expander(cmds, shell);
+	ft_execute(cmds, shell);
+	ft_free_token(shell->token);
+	shell->token = NULL;
+}
+
 void	ft_minishell(t_shell *shell)
 {
 	char	*input;
-	t_cmd	*cmds;
 
 	while (1)
 	{
@@ -31,15 +44,8 @@ void	ft_minishell(t_shell *shell)
 		}
 		if (*input)
 			add_history(input);
-		shell->token = ft_lexer(input);
+		ft_process(shell, input);
 		free(input);
-		if (!shell->token)
-			continue ;
-		cmds = parse_pipeline(shell->token);
-		ft_expander(cmds, shell);
-		ft_execute(cmds, shell);
-		ft_free_token(shell->token);
-		shell->token = NULL;
 	}
 }
 

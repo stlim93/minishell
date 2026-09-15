@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/14 11:07:36 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/14 13:41:08 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/15 07:47:51 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,7 +98,7 @@ void	ft_remove_env(char *arg, t_shell *shell)
 	i = 0;
 	len = ft_strlen(arg);
 	while (shell->envp[i] && !(ft_strncmp(shell->envp[i], arg, len) == 0
-		&& shell->envp[i][len] == '='))
+			&& shell->envp[i][len] == '='))
 		i++;
 	if (!shell->envp[i])
 		return ;
