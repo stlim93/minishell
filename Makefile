@@ -6,7 +6,7 @@
 #    By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/21 19:35:44 by cltan             #+#    #+#              #
-#    Updated: 2026/09/14 11:40:51 by cltan            ###   ########.fr        #
+#    Updated: 2026/09/15 07:46:27 by cltan            ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -39,8 +39,7 @@ SRC_FILES	=	src/error.c \
 				src/builtin.c \
 				src/builtin_cmd.c \
 				src/builtin_cmd_2.c \
-				src/builtin_utils.c \
-				src/debug_test.c
+				src/builtin_utils.c
 
 OBJ_DIR		:=	obj
 OBJ_FILES	=	$(patsubst $(SRC_DIR)/%.c, $(OBJ_DIR)/%.o, $(SRC_FILES))
