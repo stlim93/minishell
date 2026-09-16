@@ -67,7 +67,7 @@ void	ft_free_redir(t_redir *redir)
 void	ft_free_env(t_shell *shell)
 {
 	int	i;
-	
+
 	i = 0;
 	while (shell->envp[i])
 	{
