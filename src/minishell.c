@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 19:31:07 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/15 07:52:07 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/16 17:42:39 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,10 +20,14 @@ void	ft_process(t_shell *shell, char *input)
 	if (!shell->token)
 		return ;
 	cmds = parse_pipeline(shell->token);
-	ft_expander(cmds, shell);
-	ft_execute(cmds, shell);
 	ft_free_token(shell->token);
 	shell->token = NULL;
+	if (cmds)
+	{
+		ft_expander(cmds, shell);
+		ft_execute(cmds, shell);
+		ft_free_cmds(cmds);
+	}
 }
 
 void	ft_minishell(t_shell *shell)
@@ -58,6 +62,6 @@ int	main(int ac, char **av, char **envp)
 	init_signal();
 	init_shell(&shell, envp);
 	ft_minishell(&shell);
-	clear_history();
+	ft_free_env(&shell);
 	return (0);
 }

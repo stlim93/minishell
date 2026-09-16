@@ -38,7 +38,7 @@ void	cmd_add_arg(t_cmd *cmd, char *raw_word)
 		new_argv[i] = cmd->argv[i];
 		i++;
 	}
-	new_argv[i] = strdup(raw_word);
+	new_argv[i] = ft_strdup(raw_word);
 	new_argv[i + 1] = NULL;
 	free(cmd->argv);
 	cmd->argv = new_argv;

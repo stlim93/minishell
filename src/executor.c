@@ -3,41 +3,58 @@
 /*                                                        :::      ::::::::   */
 /*   executor.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: steve <steve@student.42.fr>                +#+  +:+       +#+        */
+/*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 11:56:10 by stelim            #+#    #+#             */
-/*   Updated: 2026/09/14 23:52:26 by steve            ###   ########.fr       */
+/*   Updated: 2026/09/16 20:32:32 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/minishell.h"
 
-void	ft_exec_child(t_cmd *cmds, int in, int out, t_shell *shell)
+// void	ft_exec_child(t_cmd *cmds, int in, int out, t_shell *shell)
+void	ft_exec_child(t_cmd *cmds, int *fd, t_shell *shell, pid_t *pid)
 {
 	char	*path;
 
-	ft_join_children(in, out);
+	free(pid);
+	signal(SIGINT, SIG_DFL);
+	signal(SIGQUIT, SIG_DFL);
+	ft_join_children(fd[0], fd[1]);
 	ft_redirect(cmds);
 	if (cmds->argc == 0)
 		exit(0);
-	path = ft_find_executable(cmds->argv[0], shell);
-	if (!path)
+	if (ft_builtin(cmds))
 	{
-		fprintf(stderr, "minishell: %s: command not found\n", cmds->argv[0]);
+		ft_run_builtin(cmds, shell);
+		ft_free_all(cmds, shell);
 		exit(127);
 	}
-	execve(path, cmds->argv, shell->envp);
-	perror("minishell: execve");
-	exit(126);
+	else
+	{
+		path = ft_find_executable(cmds->argv[0], shell);
+		if (!path)
+		{
+			printf("minishell: %s: command not found\n", cmds->argv[0]);
+			ft_free_all(cmds, shell);
+			exit(127);
+		}
+		execve(path, cmds->argv, shell->envp);
+		free(path);
+		path = NULL;
+		perror("minishell: execve");
+		exit(126);
+	}
 }
 
-int	ft_fork_child(t_cmd *cmds, int in, int out, t_shell *shell)
+// int	ft_fork_child(t_cmd *cmds, int in, int out, t_shell *shell)
+int	ft_fork_child(t_cmd *cmds, int *fd, t_shell *shell, pid_t *pids)
 {
 	pid_t	pid;
 
 	pid = fork();
 	if (pid == 0)
-		ft_exec_child(cmds, in, out, shell);
+		ft_exec_child(cmds, fd, shell, pids);
 	return (pid);
 }
 
@@ -53,6 +70,8 @@ static pid_t	*ft_fork(t_cmd *cmds, t_shell *shell, int n)
 	while (cmds)
 	{
 		fd_in = ft_fork_loop(cmds, &(pids[pos]), fd_in, shell);
+		if (fd_in < 0)
+			break ;
 		cmds = cmds->next;
 		pos++;
 	}
@@ -87,9 +106,9 @@ void	ft_execute(t_cmd *cmds, t_shell *shell)
 	int		n_cmds;
 	pid_t	*pids;
 
-	if (!cmds->next && ft_builtin(cmds))
+	if (!cmds->next && ft_strncmp(cmds->argv[0], "exit", 5) == 0)
 	{
-		shell->exit_status = ft_run_builtin(cmds, shell);
+		shell->exit_status = ft_exit(cmds, shell);
 		return ;
 	}
 	n_cmds = ft_cnt_cmds(cmds);

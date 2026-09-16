@@ -43,5 +43,4 @@ make re       # recompile everything
 - `man 2 fork`, `man 2 execve`, `man 2 pipe`, `man 2 dup2` — Unix system calls
 - `man 3 readline` — readline library
 - `man 2 waitpid`, `man 2 sigaction` — process and signal management
-
-https://www.gnu.org/software/bash/manual/bash.html
+- Bash Manual: https://www.gnu.org/software/bash/manual/bash.html

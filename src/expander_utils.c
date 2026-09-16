@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expander_utils.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: stelim <stelim@student.42singapore.sg>     +#+  +:+       +#+        */
+/*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/12 08:11:11 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/13 13:59:08 by stelim           ###   ########.fr       */
+/*   Updated: 2026/09/16 17:56:44 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,13 +41,22 @@ char	*ft_exit_var(char *result, int status)
 
 void	ft_expand_cmd_args(t_cmd *cmd, t_shell *shell)
 {
-	int	i;
+	int		i;
+	char	*tmp;
+	char	*expanded;
+	char	*blank;
 
 	i = 0;
+	tmp = NULL;
 	while (i < cmd->argc)
 	{
-		cmd->argv[i] = ft_append_char(strdup(""),
-				ft_expand_word(cmd->argv[i], shell));
+		blank = ft_strdup("");
+		expanded = ft_expand_word(cmd->argv[i], shell);
+		tmp = ft_append_char(blank, expanded);
+		free(expanded);
+		free(cmd->argv[i]);
+		cmd->argv[i] = ft_strdup(tmp);
+		free(tmp);
 		i++;
 	}
 }
