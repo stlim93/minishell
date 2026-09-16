@@ -50,8 +50,12 @@ char	*ft_return_path(char **paths, char *bin)
 		path = ft_strjoin(paths[i], "/");
 		ret = ft_strjoin(path, bin);
 		free(path);
+		if (!ret)
+			return (NULL);
 		if (access(ret, X_OK) == 0)
 			return (ret);
+		free(ret);
+		ret = NULL;
 		i++;
 	}
 	return (NULL);
