@@ -30,6 +30,7 @@ void	ft_exec_child(t_cmd *cmds, int in, int out, t_shell *shell)
 		if (!path)
 		{
 			printf("minishell: %s: command not found\n", cmds->argv[0]);
+			ft_free_all(cmds, shell);
 			exit(127);
 		}
 		execve(path, cmds->argv, shell->envp);
@@ -62,6 +63,8 @@ static pid_t	*ft_fork(t_cmd *cmds, t_shell *shell, int n)
 	while (cmds)
 	{
 		fd_in = ft_fork_loop(cmds, &(pids[pos]), fd_in, shell);
+		if (fd_in < 0)
+			break ;
 		cmds = cmds->next;
 		pos++;
 	}
