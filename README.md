@@ -1,36 +1,47 @@
 *This project has been created as part of the 42 curriculum by cltan, stelim.*
 
-# minishell
-Minishell working GitHub
+# Minishell
 
-## Task-List
-1. [ ] - Architecture of minishell
-2. [ ] - Role in charge of
+## Description
 
-### Functions
-1. Lexer/Tokenisation
-2. Parser
-3. Command table (Linked List)
-4. Execution  
-4a. env list  
-4b. Command execution
+Minishell is a simple Unix shell implementation built as part of the 42 curriculum.
+The goal is to recreate core bash functionality — from parsing user input to executing
+commands with pipes, redirections, and environment variable expansion. Through this
+project we gained extensive knowledge of processes, file descriptors, and Unix system calls.
 
-# Resources
-Brandon's test cases: https://gist.github.com/bralee42/6d410a01951ab6011e4e722cc40f5d89
+**Features:**
+- Interactive prompt with command history
+- Single and double quote handling
+- Environment variable expansion (`$VAR`, `$?`)
+- Pipes (`|`) connecting command input/output
+- Redirections (`<`, `>`, `>>`, `<<`)
+- Signal handling (`ctrl-C`, `ctrl-D`, `ctrl-\`)
+- Built-in commands: `echo`, `cd`, `pwd`, `export`, `unset`, `env`, `exit`
 
-Bash Manual: https://www.gnu.org/software/bash/manual/bash.html
+## Instructions
 
-Brandon's strategy:
+**Compilation:**
+```bash
+make
+```
 
-Think very, very hard on the process flow of how you want to structure your program for minishell
-1a. Use test cases to determine behaviour - lookup Tokenization/Lexing, Parsing (syntax error checks), <stuff in between>, Expansions, Execution
+**Run:**
+```bash
+./minishell
+```
 
-1b. For stuff in-between, try it out on your own - when does heredoc collection take place? Before expansion, before execution, before redirects...?
---- For everything above, think - when one fails, do I proceed to next stage, etc.
+**Clean:**
+```bash
+make clean    # remove object files
+make fclean   # remove object files and binary
+make re       # recompile everything
+```
 
-2. Signal handling, forking for child/parent processes - this is high-level architecture. Decide on this earlier rather than later - you don't want to build an entire program then have to change the decision-point where you decide to fork/implement a signal handler and then have to modify tons of code
+## Resources
 
-3. TEST TEST TEST TEST TEST - make sure to run on Bash instead of any other shell
+- `man bash` — bash reference for expected behaviour
+- `man 2 fork`, `man 2 execve`, `man 2 pipe`, `man 2 dup2` — Unix system calls
+- `man 3 readline` — readline library
+- `man 2 waitpid`, `man 2 sigaction` — process and signal management
 
-4. Decide on data structure also - lookup Abstract Syntax Tree, or the shunting yard algorithm / Reverse Polish Notation
-
+https://www.gnu.org/software/bash/manual/bash.html
