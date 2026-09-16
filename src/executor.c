@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 11:56:10 by stelim            #+#    #+#             */
-/*   Updated: 2026/09/16 17:30:44 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/16 20:32:32 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,11 @@ void	ft_exec_child(t_cmd *cmds, int *fd, t_shell *shell, pid_t *pid)
 	if (cmds->argc == 0)
 		exit(0);
 	if (ft_builtin(cmds))
-		exit(ft_run_builtin(cmds, shell));
+	{
+		ft_run_builtin(cmds, shell);
+		ft_free_all(cmds, shell);
+		exit(127);
+	}
 	else
 	{
 		path = ft_find_executable(cmds->argv[0], shell);

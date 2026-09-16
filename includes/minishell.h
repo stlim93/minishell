@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 18:06:57 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/16 15:54:55 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/16 20:33:34 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -141,7 +141,7 @@ void	ft_expand_cmd_args(t_cmd *cmd, t_shell *shell);
 
 // executor.c
 void	ft_execute(t_cmd *cmds, t_shell *shell);
-int		ft_fork_child(t_cmd *cmds, int in, int out, t_shell *shell);
+int		ft_fork_child(t_cmd *cmds, int *fd, t_shell *shell, pid_t *pids);
 
 // executor_utils.c
 int		ft_cnt_cmds(t_cmd *cmds);
