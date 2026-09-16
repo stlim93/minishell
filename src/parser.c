@@ -20,7 +20,7 @@ int	parse_redir(t_parser *p, t_cmd *cmd)
 	next_token(p);
 	if (!p->cur || p->cur->type != WORD)
 	{
-		fprintf(stderr, "syntax error near unexpected token\n");
+		write(2, "syntax error near unexpected token\n", 35);
 		p->error = 1;
 		return (0);
 	}
@@ -52,7 +52,7 @@ t_cmd	*parse_pipe_tail(t_parser *p, t_cmd *tail)
 	next_token(p);
 	if (!p->cur)
 	{
-		fprintf(stderr, "syntax error near unexpected token `newline'\n");
+		write(2, "syntax error near unexpected token `newline'\n", 45);
 		p->error = 1;
 		return (NULL);
 	}
