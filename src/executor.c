@@ -27,6 +27,8 @@ void	ft_exec_child(t_cmd *cmds, int in, int out, t_shell *shell)
 		exit(127);
 	}
 	execve(path, cmds->argv, shell->envp);
+	free(path);
+	path = NULL;
 	perror("minishell: execve");
 	exit(126);
 }
