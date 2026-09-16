@@ -6,7 +6,7 @@
 #    By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/21 19:35:44 by cltan             #+#    #+#              #
-#    Updated: 2026/09/15 07:46:27 by cltan            ###   ########.fr        #
+#    Updated: 2026/09/16 15:55:10 by cltan            ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -27,6 +27,7 @@ SRC_FILES	=	src/error.c \
 				src/expander.c \
 				src/expander_utils.c \
 				src/free.c \
+				src/free_utils.c \
 				src/init.c \
 				src/lexer.c \
 				src/lexer_word.c \

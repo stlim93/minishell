@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 18:06:57 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/15 07:53:22 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/16 15:54:55 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,11 +80,23 @@ extern int	g_signal;
 
 void	ft_minishell(t_shell *shell);
 void	ft_process(t_shell *shell, char *input);
+
+
 void	handle_sig(int sig);
 void	init_signal(void);
+
+
 void	init_shell(t_shell *shell, char **envp);
 void	ft_arg_error(char **av, char **envp);
+
+
 void	ft_free_token(t_token *token);
+void	ft_free_cmds(t_cmd *cmds);
+void	ft_free_argv(int argc, char **argv);
+void	ft_free_env(t_shell *shell);
+void	ft_free_redir(t_redir *redir);
+void	ft_free_all(t_cmd *cmds, t_shell *shell);
+
 void	ft_add_token(t_token **origin, t_token **current, t_token *new);
 t_token	*ft_create_token(t_token_type	type, char *content);
 t_token	*ft_lexer(char *input);

@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 19:31:07 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/15 07:52:07 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/16 15:59:00 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,5 @@ int	main(int ac, char **av, char **envp)
 	init_signal();
 	init_shell(&shell, envp);
 	ft_minishell(&shell);
-	clear_history();
 	return (0);
 }
