@@ -25,3 +25,17 @@
    ...
    fun:readline_internal_char
 }
+
+{
+   <readline_internal_teardown_suppression>
+   Memcheck:Leak
+   ...
+   fun:readline_internal_teardown
+}
+
+{
+   <add_history_suppression>
+   Memcheck:Leak
+   ...
+   fun:add_history
+}
