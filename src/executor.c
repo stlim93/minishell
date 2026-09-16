@@ -12,13 +12,15 @@
 
 #include "../includes/minishell.h"
 
-void	ft_exec_child(t_cmd *cmds, int in, int out, t_shell *shell)
+// void	ft_exec_child(t_cmd *cmds, int in, int out, t_shell *shell)
+void	ft_exec_child(t_cmd *cmds, int *fd, t_shell *shell, pid_t *pid)
 {
 	char	*path;
 
+	free(pid);
 	signal(SIGINT, SIG_DFL);
 	signal(SIGQUIT, SIG_DFL);
-	ft_join_children(in, out);
+	ft_join_children(fd[0], fd[1]);
 	ft_redirect(cmds);
 	if (cmds->argc == 0)
 		exit(0);
@@ -41,13 +43,14 @@ void	ft_exec_child(t_cmd *cmds, int in, int out, t_shell *shell)
 	}
 }
 
-int	ft_fork_child(t_cmd *cmds, int in, int out, t_shell *shell)
+// int	ft_fork_child(t_cmd *cmds, int in, int out, t_shell *shell)
+int	ft_fork_child(t_cmd *cmds, int *fd, t_shell *shell, pid_t *pids)
 {
 	pid_t	pid;
 
 	pid = fork();
 	if (pid == 0)
-		ft_exec_child(cmds, in, out, shell);
+		ft_exec_child(cmds, fd, shell, pids);
 	return (pid);
 }
 
