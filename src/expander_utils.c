@@ -41,13 +41,19 @@ char	*ft_exit_var(char *result, int status)
 
 void	ft_expand_cmd_args(t_cmd *cmd, t_shell *shell)
 {
-	int	i;
+	int		i;
+	char	*tmp;
 
 	i = 0;
+	tmp = NULL;
 	while (i < cmd->argc)
 	{
-		cmd->argv[i] = ft_append_char(strdup(""),
+		if (!tmp)
+			free(tmp);
+		tmp = ft_append_char(strdup(""),
 				ft_expand_word(cmd->argv[i], shell));
+		free(cmd->argv[i]);
+		cmd->argv[i] = ft_strdup(tmp);
 		i++;
 	}
 }
