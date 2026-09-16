@@ -20,11 +20,6 @@ project we gained extensive knowledge of processes, file descriptors, and Unix s
 
 ## Instructions
 
-**Requirements:**
-- GCC compiler
-- GNU Make
-- readline library (`libreadline-dev`)
-
 **Compilation:**
 ```bash
 make
