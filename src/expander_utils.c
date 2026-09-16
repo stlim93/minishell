@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/12 08:11:11 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/16 17:52:17 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/16 17:55:43 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,15 +43,18 @@ void	ft_expand_cmd_args(t_cmd *cmd, t_shell *shell)
 {
 	int		i;
 	char	*tmp;
+	char	*expanded;
 
 	i = 0;
 	tmp = NULL;
 	while (i < cmd->argc)
 	{
-		tmp = ft_append_char(ft_strdup(""),
-				ft_expand_word(cmd->argv[i], shell));
+		expanded = ft_expand_word(cmd->argv[i], shell);
+		tmp = ft_append_char(ft_strdup(""), expanded);
+		free(expanded);
 		free(cmd->argv[i]);
 		cmd->argv[i] = ft_strdup(tmp);
+		free(tmp);
 		i++;
 	}
 }

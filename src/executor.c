@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   executor.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: steve <steve@student.42.fr>                +#+  +:+       +#+        */
+/*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 11:56:10 by stelim            #+#    #+#             */
-/*   Updated: 2026/09/14 23:52:26 by steve            ###   ########.fr       */
+/*   Updated: 2026/09/16 17:30:44 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,15 +16,14 @@ void	ft_exec_child(t_cmd *cmds, int in, int out, t_shell *shell)
 {
 	char	*path;
 
+	signal(SIGINT, SIG_DFL);
+	signal(SIGQUIT, SIG_DFL);
 	ft_join_children(in, out);
 	ft_redirect(cmds);
 	if (cmds->argc == 0)
 		exit(0);
 	if (ft_builtin(cmds))
-	{
-		shell->exit_status = ft_run_builtin(cmds, shell);
-		exit(126);
-	}
+		exit(ft_run_builtin(cmds, shell));
 	else
 	{
 		path = ft_find_executable(cmds->argv[0], shell);

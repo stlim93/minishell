@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/14 08:45:57 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/16 15:53:40 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/16 17:33:00 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,8 +45,9 @@ int	ft_exit(t_cmd *cmd, t_shell *shell)
 
 	if (cmd->argc == 1)
 	{
+		code = shell->exit_status;
 		ft_free_all(cmd, shell);
-		exit(shell->exit_status);
+		exit(code);
 	}
 	if (cmd->argc > 2)
 	{
