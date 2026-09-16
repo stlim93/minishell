@@ -48,7 +48,7 @@ void	ft_expand_cmd_args(t_cmd *cmd, t_shell *shell)
 	tmp = NULL;
 	while (i < cmd->argc)
 	{
-		tmp = ft_append_char(strdup(""),
+		tmp = ft_append_char(ft_strdup(""),
 				ft_expand_word(cmd->argv[i], shell));
 		free(cmd->argv[i]);
 		cmd->argv[i] = ft_strdup(tmp);

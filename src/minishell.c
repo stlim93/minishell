@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
+/*   By: stelim <stelim@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 19:31:07 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/16 15:59:00 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/16 17:14:54 by stelim           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,10 +20,14 @@ void	ft_process(t_shell *shell, char *input)
 	if (!shell->token)
 		return ;
 	cmds = parse_pipeline(shell->token);
-	ft_expander(cmds, shell);
-	ft_execute(cmds, shell);
 	ft_free_token(shell->token);
 	shell->token = NULL;
+	if (cmds)
+	{
+		ft_expander(cmds, shell);
+		ft_execute(cmds, shell);
+		ft_free_cmds(cmds);
+	}
 }
 
 void	ft_minishell(t_shell *shell)

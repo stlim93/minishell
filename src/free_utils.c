@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   free_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
+/*   By: stelim <stelim@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/16 15:38:43 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/16 16:16:05 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/16 17:12:58 by stelim           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@ void	ft_free_token(t_token *token)
 {
 	t_token	*curr;
 
+	if (!token)
+		return ;
 	while (token)
 	{
 		curr = token->next;
@@ -53,7 +55,7 @@ void	ft_free_redir(t_redir *redir)
 {
 	t_redir	*tmp;
 
-	while(redir)
+	while (redir)
 	{
 		tmp = redir->next;
 		free(redir->target);

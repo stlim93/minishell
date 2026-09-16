@@ -13,7 +13,7 @@
 NAME		=	minishell
 
 COMPILER	=	cc
-CFLAGS		=	-Wall -Wextra -Werror -I includes -I .
+CFLAGS		=	-g -Wall -Wextra -Werror -I includes -I .
 HEADER		=	includes/minishell.h
 
 LIBFT_DIR	=	libft
