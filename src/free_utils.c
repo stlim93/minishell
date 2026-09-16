@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/16 15:38:43 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/16 16:01:40 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/16 16:16:05 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,6 @@ void	ft_free_token(t_token *token)
 {
 	t_token	*curr;
 
-	if (!token && !token->next)
-		return ;
 	while (token)
 	{
 		curr = token->next;
@@ -41,8 +39,6 @@ void	ft_free_cmds(t_cmd *cmds)
 {
 	t_cmd	*tmp;
 
-	if (!cmds && !cmds->next)
-		return ;
 	while (cmds)
 	{
 		tmp = cmds->next;
@@ -57,8 +53,6 @@ void	ft_free_redir(t_redir *redir)
 {
 	t_redir	*tmp;
 
-	if (!redir && !redir->next)
-		return ;
 	while(redir)
 	{
 		tmp = redir->next;
@@ -78,4 +72,5 @@ void	ft_free_env(t_shell *shell)
 		free(shell->envp[i]);
 		i++;
 	}
+	free(shell->envp);
 }
