@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 11:56:10 by stelim            #+#    #+#             */
-/*   Updated: 2026/09/17 05:40:37 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/17 06:18:02 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,9 +106,9 @@ void	ft_execute(t_cmd *cmds, t_shell *shell)
 	int		n_cmds;
 	pid_t	*pids;
 
-	if (!cmds->next && ft_strncmp(cmds->argv[0], "exit", 5) == 0)
+	if (!cmds->next && ft_builtin(cmds))
 	{
-		shell->exit_status = ft_exit(cmds, shell);
+		ft_exec_builtin(cmds, shell);
 		return ;
 	}
 	n_cmds = ft_cnt_cmds(cmds);

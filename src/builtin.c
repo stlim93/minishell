@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/14 04:28:36 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/16 17:27:46 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/17 06:18:20 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,4 +48,19 @@ int	ft_run_builtin(t_cmd *cmd, t_shell *shell)
 	if (ft_strncmp(cmd->argv[0], "export", 7) == 0)
 		return (ft_export(cmd, shell));
 	return (0);
+}
+
+void	ft_exec_builtin(t_cmd *cmds, t_shell *shell)
+{
+	int	saved_in;
+	int	saved_out;
+
+	saved_in = dup(STDIN_FILENO);
+	saved_out = dup(STDOUT_FILENO);
+	ft_redirect(cmds);
+	shell->exit_status = ft_run_builtin(cmds, shell);
+	dup2(saved_in, STDIN_FILENO);
+	dup2(saved_out, STDOUT_FILENO);
+	close(saved_in);
+	close(saved_out);
 }
