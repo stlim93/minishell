@@ -6,7 +6,7 @@
 #    By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/21 19:35:44 by cltan             #+#    #+#              #
-#    Updated: 2026/09/16 15:55:10 by cltan            ###   ########.fr        #
+#    Updated: 2026/09/17 05:50:21 by cltan            ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -20,27 +20,28 @@ LIBFT_DIR	=	libft
 LIBFT		=	$(LIBFT_DIR)/libft.a
 
 SRC_DIR		:=	src
-SRC_FILES	=	src/error.c \
+SRC_FILES	=	src/minishell.c \
+				src/init.c \
+				src/signals.c \
+				src/error.c \
+				src/lexer.c \
+				src/lexer_word.c \
+				src/token.c \
+				src/parser.c \
+				src/parser_utils.c \
+				src/expander.c \
+				src/expander_utils.c \
 				src/executor.c \
 				src/executor_redir.c \
 				src/executor_utils.c \
-				src/expander.c \
-				src/expander_utils.c \
-				src/free.c \
-				src/free_utils.c \
-				src/init.c \
-				src/lexer.c \
-				src/lexer_word.c \
-				src/minishell.c \
-				src/parser.c \
-				src/parser_utils.c \
-				src/signals.c \
-				src/token.c \
-				src/utils.c \
+				src/executor_finder.c \
 				src/builtin.c \
 				src/builtin_cmd.c \
 				src/builtin_cmd_2.c \
-				src/builtin_utils.c
+				src/builtin_utils.c \
+				src/free.c \
+				src/free_utils.c \
+				src/utils.c
 
 OBJ_DIR		:=	obj
 OBJ_FILES	=	$(patsubst $(SRC_DIR)/%.c, $(OBJ_DIR)/%.o, $(SRC_FILES))

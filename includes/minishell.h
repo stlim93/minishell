@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 18:06:57 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/17 04:52:21 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/17 05:51:44 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,43 +78,55 @@ typedef struct s_parser
 
 extern int	g_signal;
 
+// minishell.c
 void	ft_minishell(t_shell *shell);
 void	ft_process(t_shell *shell, char *input);
+void	ft_arg_error(char **av, char **envp);
 
-
+// signal.c
 void	handle_sig(int sig);
 void	init_signal(void);
 
-
+// init.c
 void	init_shell(t_shell *shell, char **envp);
-void	ft_arg_error(char **av, char **envp);
 
+// free.c
+void	ft_free_all(t_cmd *cmds, t_shell *shell);
 
+// free_utils.c
 void	ft_free_token(t_token *token);
 void	ft_free_cmds(t_cmd *cmds);
 void	ft_free_argv(int argc, char **argv);
-void	ft_free_env(t_shell *shell);
 void	ft_free_redir(t_redir *redir);
-void	ft_free_all(t_cmd *cmds, t_shell *shell);
+void	ft_free_env(t_shell *shell);
 
+// lexer.c
 void	ft_add_token(t_token **origin, t_token **current, t_token *new);
 t_token	*ft_create_token(t_token_type	type, char *content);
 t_token	*ft_lexer(char *input);
 int		ft_operator_token(char *input, int i,
 			t_token **origin, t_token **current);
+
+//lexer_word.c
 int		ft_word_token(char *input, int i, t_token **origin, t_token **current);
+char	*ft_quote(char *input, int *i);
+char	*ft_regular(char *input, int *i);
 char	*ft_process_word(char *input, int *i, int *single);
 int		ft_tokenise(char *word, int single,
 			t_token **origin, t_token **current);
-char	*ft_regular(char *input, int *i);
-char	*ft_quote(char *input, int *i);
+
+// expander.c
 void	ft_expander(t_cmd *cmd, t_shell *shell);
-char	*ft_append_char(char *str, char *appendage);
+char	*ft_get_var(char *content, int *i);
+char	*ft_exit_var(char *result, int status);
 char	*ft_expand_word(char *string, t_shell *shell);
 char	*ft_expand_var(char *result, char *content, int *i, t_shell *shell);
-char	*ft_get_var(char *content, int *i);
+
+// expander_utils.c
+char	*ft_append_char(char *str, char *appendage);
 char	*ft_var_value(char *search, char **envp);
-char	*ft_exit_var(char *result, int status);
+void	ft_expand_cmd_args(t_cmd *cmd, t_shell *shell);
+void	ft_expand_cmd_redirs(t_cmd *cmd, t_shell *shell);
 
 // parser_utils.c
 void	next_token(t_parser *p);
@@ -133,11 +145,6 @@ t_cmd	*parse_pipeline(t_token *tokens);
 int		ft_isoperator(char c);
 int		ft_isspace(char c);
 int		ft_isnumeric(char *s);
-char	*ft_find_executable(char *bin, t_shell *shell);
-
-// expander_utils.c
-void	ft_expand_cmd_redirs(t_cmd *cmd, t_shell *shell);
-void	ft_expand_cmd_args(t_cmd *cmd, t_shell *shell);
 
 // executor.c
 void	ft_execute(t_cmd *cmds, t_shell *shell);
@@ -149,6 +156,11 @@ void	ft_join_children(int input_fd, int output_fd);
 int		ft_open_input_file(char *target);
 int		ft_open_output_file(char *target, int extra_flags);
 int		ft_fork_loop(t_cmd *cmds, pid_t *pids, int fd_in, t_shell *shell);
+
+// executor_finder.c
+char	*ft_find_executable(char *bin, t_shell *shell);
+void	ft_free_paths(char **strings);
+char	*ft_return_path(char **paths, char *bin);
 
 // executor_redir.c
 void	ft_redirect(t_cmd *cmds);
