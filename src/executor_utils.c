@@ -71,7 +71,7 @@ int	ft_fork_loop(t_cmd *cmds, pid_t *pids, int fd_in, t_shell *shell)
 		fd_new[1] = fd[1];
 	else
 		fd_new[1] = STDOUT_FILENO;
-	*pids = ft_fork_child(cmds, fd_new, shell, pids);
+	*pids = ft_fork_child(cmds, fd_new, shell);
 	if (fd_in != STDIN_FILENO)
 		close(fd_in);
 	if (cmds->next)
