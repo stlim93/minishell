@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 11:56:10 by stelim            #+#    #+#             */
-/*   Updated: 2026/09/16 20:32:32 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/17 05:15:46 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 
 void	ft_exec_child(t_cmd *cmds, int *fd, t_shell *shell)
 {
+	int		exit_code;
 	char	*path;
 
 	signal(SIGINT, SIG_DFL);
@@ -24,16 +25,18 @@ void	ft_exec_child(t_cmd *cmds, int *fd, t_shell *shell)
 		exit(0);
 	if (ft_builtin(cmds))
 	{
-		ft_run_builtin(cmds, shell);
+		exit_code = ft_run_builtin(cmds, shell);
 		ft_free_all(cmds, shell);
-		exit(127);
+		exit(exit_code);
 	}
 	else
 	{
 		path = ft_find_executable(cmds->argv[0], shell);
 		if (!path)
 		{
-			printf("minishell: %s: command not found\n", cmds->argv[0]);
+			ft_putstr_fd("minishell: ", 2);
+			ft_putstr_fd(cmds->argv[0], 2);
+			ft_putstr_fd(": command not found\n", 2);
 			ft_free_all(cmds, shell);
 			exit(127);
 		}
@@ -45,7 +48,7 @@ void	ft_exec_child(t_cmd *cmds, int *fd, t_shell *shell)
 	}
 }
 
-int	ft_fork_child(t_cmd *cmds, int *fd, t_shell *shell)
+int		ft_fork_child(t_cmd *cmds, int *fd, t_shell *shell)
 {
 	pid_t	pid;
 
