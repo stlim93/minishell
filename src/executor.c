@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 11:56:10 by stelim            #+#    #+#             */
-/*   Updated: 2026/09/17 06:18:02 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/17 06:27:45 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 void	ft_exec_child(t_cmd *cmds, int *fd, t_shell *shell)
 {
 	int		exit_code;
-	char	*path;
 
 	signal(SIGINT, SIG_DFL);
 	signal(SIGQUIT, SIG_DFL);
@@ -30,22 +29,7 @@ void	ft_exec_child(t_cmd *cmds, int *fd, t_shell *shell)
 		exit(exit_code);
 	}
 	else
-	{
-		path = ft_find_executable(cmds->argv[0], shell);
-		if (!path)
-		{
-			ft_putstr_fd("minishell: ", 2);
-			ft_putstr_fd(cmds->argv[0], 2);
-			ft_putstr_fd(": command not found\n", 2);
-			ft_free_all(cmds, shell);
-			exit(127);
-		}
-		execve(path, cmds->argv, shell->envp);
-		free(path);
-		path = NULL;
-		perror("minishell: execve");
-		exit(126);
-	}
+		exit(ft_exec_path(cmds, shell));
 }
 
 int	ft_fork_child(t_cmd *cmds, int *fd, t_shell *shell)

@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 18:06:57 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/17 06:18:19 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/17 06:30:14 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -161,6 +161,9 @@ int		ft_fork_loop(t_cmd *cmds, pid_t *pids, int fd_in, t_shell *shell);
 char	*ft_find_executable(char *bin, t_shell *shell);
 void	ft_free_paths(char **strings);
 char	*ft_return_path(char **paths, char *bin);
+
+// executor_child.c
+int		ft_exec_path(t_cmd *cmds, t_shell *shell);
 
 // executor_redir.c
 void	ft_redirect(t_cmd *cmds);
