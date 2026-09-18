@@ -50,6 +50,7 @@ typedef struct s_shell
 	char	**envp;
 	int		exit_status;
 	t_token	*token;
+	pid_t	*pids;
 }	t_shell;
 
 // Parser: Redirection
