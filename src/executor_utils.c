@@ -25,18 +25,20 @@ int	ft_cnt_cmds(t_cmd *cmds)
 	return (n);
 }
 
-void	ft_join_children(int input_fd, int output_fd)
+void	ft_join_children(int *fd)
 {
-	if (input_fd != STDIN_FILENO)
+	if (fd[0] != STDIN_FILENO)
 	{
-		dup2(input_fd, STDIN_FILENO);
-		close(input_fd);
+		dup2(fd[0], STDIN_FILENO);
+		close(fd[0]);
 	}
-	if (output_fd != STDOUT_FILENO)
+	if (fd[1] != STDOUT_FILENO)
 	{
-		dup2(output_fd, STDOUT_FILENO);
-		close(output_fd);
+		dup2(fd[1], STDOUT_FILENO);
+		close(fd[1]);
 	}
+	if (fd[2] != -1)
+		close(fd[2]);
 }
 
 int	ft_open_input_file(char *target)
@@ -62,15 +64,21 @@ int	ft_open_output_file(char *target, int extra_flags)
 int	ft_fork_loop(t_cmd *cmds, pid_t *pids, int fd_in, t_shell *shell)
 {
 	int	fd[2];
-	int	fd_new[2];
+	int	fd_new[3];
 
 	fd_new[0] = fd_in;
 	if (cmds->next)
 		pipe(fd);
 	if (cmds->next)
+	{
 		fd_new[1] = fd[1];
+		fd_new[2] = fd[0];
+	}
 	else
+	{
 		fd_new[1] = STDOUT_FILENO;
+		fd_new[2] = -1;
+	}
 	*pids = ft_fork_child(cmds, fd_new, shell);
 	if (fd_in != STDIN_FILENO)
 		close(fd_in);

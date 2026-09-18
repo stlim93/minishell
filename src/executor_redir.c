@@ -91,7 +91,7 @@ static int	ft_apply_redir(t_redir *r)
 	return (0);
 }
 
-void	ft_redirect(t_cmd *cmds)
+void	ft_redirect(t_cmd *cmds, t_shell *shell)
 {
 	t_redir	*r;
 
@@ -99,7 +99,10 @@ void	ft_redirect(t_cmd *cmds)
 	while (r)
 	{
 		if (ft_apply_redir(r) < 0)
+		{
+			ft_free_all(shell->cmds, shell);
 			exit(1);
+		}
 		r = r->next;
 	}
 }

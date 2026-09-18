@@ -46,7 +46,7 @@ int	ft_exit(t_cmd *cmd, t_shell *shell)
 	if (cmd->argc == 1)
 	{
 		code = shell->exit_status;
-		ft_free_all(cmd, shell);
+		ft_free_all(shell->cmds, shell);
 		exit(code);
 	}
 	if (cmd->argc > 2)
@@ -57,13 +57,13 @@ int	ft_exit(t_cmd *cmd, t_shell *shell)
 	if (ft_isnumeric(cmd->argv[1]))
 	{
 		code = ft_atoi(cmd->argv[1]);
-		ft_free_all(cmd, shell);
+		ft_free_all(shell->cmds, shell);
 		exit(code);
 	}
 	else
 	{
 		ft_putstr_fd("minishell: exit: numeric argument required\n", 2);
-		ft_free_all(cmd, shell);
+		ft_free_all(shell->cmds, shell);
 		exit(255);
 	}
 }

@@ -30,4 +30,5 @@ void	init_shell(t_shell *shell, char **envp)
 	shell->exit_status = 0;
 	shell->token = NULL;
 	shell->pids = NULL;
+	shell->cmds = NULL;
 }
