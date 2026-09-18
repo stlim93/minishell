@@ -16,6 +16,7 @@ void	ft_exec_child(t_cmd *cmds, int *fd, t_shell *shell)
 {
 	int		exit_code;
 
+	free(shell->pids);
 	signal(SIGINT, SIG_DFL);
 	signal(SIGQUIT, SIG_DFL);
 	ft_join_children(fd[0], fd[1]);
@@ -51,6 +52,7 @@ static pid_t	*ft_fork(t_cmd *cmds, t_shell *shell, int n)
 	pids = malloc(sizeof(pid_t) * n);
 	fd_in = STDIN_FILENO;
 	pos = 0;
+	shell->pids = pids;
 	while (cmds)
 	{
 		fd_in = ft_fork_loop(cmds, &(pids[pos]), fd_in, shell);
