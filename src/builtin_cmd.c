@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/14 08:45:57 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/17 05:15:33 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/19 16:45:04 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,29 +43,22 @@ int	ft_exit(t_cmd *cmd, t_shell *shell)
 {
 	int	code;
 
-	if (cmd->argc == 1)
-	{
-		code = shell->exit_status;
-		ft_free_all(shell->cmds, shell);
-		exit(code);
-	}
 	if (cmd->argc > 2)
 	{
 		ft_putstr_fd("minishell: exit: too many arguments\n", 2);
 		return (1);
 	}
-	if (ft_isnumeric(cmd->argv[1]))
-	{
+	if (cmd->argc == 1)
+		code = shell->exit_status;
+	else if (ft_isnumeric(cmd->argv[1]))
 		code = ft_atoi(cmd->argv[1]);
-		ft_free_all(shell->cmds, shell);
-		exit(code);
-	}
 	else
 	{
 		ft_putstr_fd("minishell: exit: numeric argument required\n", 2);
-		ft_free_all(shell->cmds, shell);
-		exit(255);
+		code = 2;
 	}
+	ft_free_all(shell->cmds, shell);
+	exit(code);
 }
 
 int	ft_echo(t_cmd *cmd)
