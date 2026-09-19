@@ -74,6 +74,8 @@ char	*ft_find_executable(char *bin, t_shell *shell)
 	}
 	paths = ft_split(path, ':');
 	ret = ft_return_path(paths, bin);
+	if (!ret && access(bin, X_OK) == 0)
+		ret = bin;
 	ft_free_paths(paths);
 	return (ret);
 }

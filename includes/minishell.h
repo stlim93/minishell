@@ -45,13 +45,6 @@ typedef struct s_token
 	struct s_token	*next;
 }	t_token;
 
-typedef struct s_shell
-{
-	char	**envp;
-	int		exit_status;
-	t_token	*token;
-}	t_shell;
-
 // Parser: Redirection
 typedef struct s_redir
 {
@@ -75,6 +68,15 @@ typedef struct s_parser
 	t_token		*cur;	// current node in the token linked list
 	int			error;
 }	t_parser;
+
+typedef struct s_shell
+{
+	char			**envp;
+	int				exit_status;
+	t_token			*token;
+	pid_t			*pids;
+	struct s_cmd	*cmds;
+}	t_shell;
 
 extern int	g_signal;
 
@@ -152,7 +154,7 @@ int		ft_fork_child(t_cmd *cmds, int *fd, t_shell *shell);
 
 // executor_utils.c
 int		ft_cnt_cmds(t_cmd *cmds);
-void	ft_join_children(int input_fd, int output_fd);
+void	ft_join_children(int *fd);
 int		ft_open_input_file(char *target);
 int		ft_open_output_file(char *target, int extra_flags);
 int		ft_fork_loop(t_cmd *cmds, pid_t *pids, int fd_in, t_shell *shell);
@@ -166,7 +168,7 @@ char	*ft_return_path(char **paths, char *bin);
 int		ft_exec_path(t_cmd *cmds, t_shell *shell);
 
 // executor_redir.c
-void	ft_redirect(t_cmd *cmds);
+void	ft_redirect(t_cmd *cmds, t_shell *shell);
 
 //builtin.c
 int		ft_builtin(t_cmd *cmd);

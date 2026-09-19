@@ -16,5 +16,6 @@ void	ft_free_all(t_cmd *cmds, t_shell *shell)
 {
 	ft_free_cmds(cmds);
 	ft_free_env(shell);
+	free(shell->pids);
 	rl_clear_history();
 }

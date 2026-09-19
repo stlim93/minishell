@@ -24,9 +24,11 @@ void	ft_process(t_shell *shell, char *input)
 	shell->token = NULL;
 	if (cmds)
 	{
+		shell->cmds = cmds;
 		ft_expander(cmds, shell);
 		ft_execute(cmds, shell);
 		ft_free_cmds(cmds);
+		shell->cmds = NULL;
 	}
 }
 

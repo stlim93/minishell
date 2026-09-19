@@ -57,7 +57,7 @@ void	ft_exec_builtin(t_cmd *cmds, t_shell *shell)
 
 	saved_in = dup(STDIN_FILENO);
 	saved_out = dup(STDOUT_FILENO);
-	ft_redirect(cmds);
+	ft_redirect(cmds, shell);
 	shell->exit_status = ft_run_builtin(cmds, shell);
 	dup2(saved_in, STDIN_FILENO);
 	dup2(saved_out, STDOUT_FILENO);

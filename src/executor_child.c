@@ -22,7 +22,6 @@ int	ft_exec_path(t_cmd *cmds, t_shell *shell)
 		ft_putstr_fd("minishell: ", 2);
 		ft_putstr_fd(cmds->argv[0], 2);
 		ft_putstr_fd(": command not found\n", 2);
-		ft_free_all(cmds, shell);
 		return (127);
 	}
 	execve(path, cmds->argv, shell->envp);
