@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   token.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
+/*   By: stelim <stelim@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 08:50:36 by cltan             #+#    #+#             */
-/*   Updated: 2026/08/12 08:43:04 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/19 15:42:24 by stelim           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/minishell.h"
 
-void	ft_add_token(t_token **origin, t_token **current, t_token *new)
+void	add_token(t_token **origin, t_token **current, t_token *new)
 {
 	if (!*origin)
 	{
@@ -26,7 +26,7 @@ void	ft_add_token(t_token **origin, t_token **current, t_token *new)
 	}
 }
 
-t_token	*ft_create_token(t_token_type	type, char *content)
+t_token	*create_token(t_token_type	type, char *content)
 {
 	t_token	*token;
 
