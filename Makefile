@@ -6,7 +6,7 @@
 #    By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/21 19:35:44 by cltan             #+#    #+#              #
-#    Updated: 2026/09/17 06:30:32 by cltan            ###   ########.fr        #
+#    Updated: 2026/09/19 17:15:19 by cltan            ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -40,6 +40,7 @@ SRC_FILES	=	src/minishell.c \
 				src/builtin_cmd.c \
 				src/builtin_cmd_2.c \
 				src/builtin_utils.c \
+				src/builtin_utils_2.c \
 				src/free.c \
 				src/free_utils.c \
 				src/utils.c

@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 18:06:57 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/19 16:36:55 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/19 17:14:54 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -203,5 +203,7 @@ char	*ft_home_value(char *home, char **envp);
 int		ft_var_exists(char **envp, char *key);
 void	ft_add_env(t_shell *shell, char *key, char *value);
 void	ft_remove_env(char *arg, t_shell *shell);
+
+int		ft_update_pwd(t_shell *shell, char *old_pwd);
 
 #endif
