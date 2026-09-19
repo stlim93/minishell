@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 17:29:01 by stelim            #+#    #+#             */
-/*   Updated: 2026/09/19 14:33:42 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/19 17:56:28 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,8 @@ void	cmd_add_arg(t_cmd *cmd, char *raw_word, int quote_flag)
 	int		i;
 
 	new_argv = malloc(sizeof(char *) * (cmd->argc + 2));
-	cmd->quote_flag = realloc(cmd->quote_flag, sizeof(int) * (cmd->argc + 1));
+	cmd->quote_flag = ft_realloc(cmd->quote_flag,
+			sizeof(int) * cmd->argc, sizeof(int) * (cmd->argc + 1));
 	cmd->quote_flag[cmd->argc] = quote_flag;
 	i = 0;
 	while (i < cmd->argc)

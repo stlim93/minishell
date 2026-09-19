@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 18:06:57 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/19 17:14:54 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/19 17:53:18 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -157,6 +157,7 @@ t_cmd	*parse_pipeline(t_token *tokens);
 int		ft_isoperator(char c);
 int		ft_isspace(char c);
 int		ft_isnumeric(char *s);
+void	*ft_realloc(void *ptr, size_t old_size, size_t new_size);
 
 // executor.c
 void	ft_execute(t_cmd *cmds, t_shell *shell);

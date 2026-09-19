@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/11 07:50:05 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/17 05:51:53 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/19 17:53:04 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,4 +36,23 @@ int	ft_isnumeric(char *s)
 		i++;
 	}
 	return (1);
+}
+
+void	*ft_realloc(void *ptr, size_t old_size, size_t new_size)
+{
+	void	*new;
+
+	if (!ptr)
+		return (malloc(new_size));
+	if (!new_size)
+	{
+		free(ptr);
+		return (NULL);
+	}
+	new = malloc(new_size);
+	if (!new)
+		return (NULL);
+	ft_memcpy(new, ptr, old_size);
+	free(ptr);
+	return (new);
 }
