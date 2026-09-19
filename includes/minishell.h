@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
+/*   By: stelim <stelim@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 18:06:57 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/19 17:53:18 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/19 21:26:04 by stelim           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@
 # include <sys/wait.h>
 # include <fcntl.h>
 # include <sys/types.h>
+# include <sys/stat.h>
 # include <signal.h>
 # include "../libft/libft.h"
 # include <readline/readline.h>
@@ -171,6 +172,7 @@ int		ft_open_output_file(char *target, int extra_flags);
 int		ft_fork_loop(t_cmd *cmds, pid_t *pids, int fd_in, t_shell *shell);
 
 // executor_finder.c
+int		ft_check_executable(char *path);
 char	*ft_find_executable(char *bin, t_shell *shell);
 void	ft_free_paths(char **strings);
 char	*ft_return_path(char **paths, char *bin);
