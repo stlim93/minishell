@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: stelim <stelim@student.42.fr>              +#+  +:+       +#+        */
+/*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 18:06:57 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/19 15:42:24 by stelim           ###   ########.fr       */
+/*   Updated: 2026/09/19 16:36:55 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -138,6 +138,7 @@ char	*ft_expand_var(char *result, char *content, int *i, t_shell *shell);
 char	*ft_append_char(char *str, char *appendage);
 char	*ft_var_value(char *search, char **envp);
 void	ft_expand_cmd_redirs(t_cmd *cmd, t_shell *shell);
+char	*ft_append_var(char *result, char *content, int *i, char **envp);
 
 // parser_utils.c
 void	next_token(t_parser *p);

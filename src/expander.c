@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/12 06:58:28 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/19 14:26:23 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/19 16:37:53 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,8 +49,6 @@ char	*ft_expand_word(char *original, t_shell *shell)
 
 char	*ft_expand_var(char *result, char *content, int *i, t_shell *shell)
 {
-	char	*search;
-	char	*value;
 	char	*tmp;
 
 	(*i)++;
@@ -59,18 +57,15 @@ char	*ft_expand_var(char *result, char *content, int *i, t_shell *shell)
 		result = ft_exit_var(result, shell->exit_status);
 		(*i)++;
 	}
-	else
+	else if ((!content[*i] || ft_isspace(content[*i])
+			|| (!ft_isalnum(content[*i]) && content[*i] != '_')))
 	{
-		search = ft_get_var(content, i);
-		value = ft_var_value(search, shell->envp);
-		free(search);
-		if (value)
-		{
-			tmp = ft_strjoin(result, value);
-			free(result);
-			result = tmp;
-		}
+		tmp = ft_strjoin(result, "$");
+		free(result);
+		result = tmp;
 	}
+	else
+		result = ft_append_var(result, content, i, shell->envp);
 	return (result);
 }
 

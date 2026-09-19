@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/12 08:11:11 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/19 15:13:26 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/19 16:38:00 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,4 +52,22 @@ void	ft_expand_cmd_redirs(t_cmd *cmd, t_shell *shell)
 		r->target = expanded;
 		r = r->next;
 	}
+}
+
+char	*ft_append_var(char *result, char *content, int *i, char **envp)
+{
+	char	*search;
+	char	*value;
+	char	*tmp;
+
+	search = ft_get_var(content, i);
+	value = ft_var_value(search, envp);
+	free(search);
+	if (value)
+	{
+		tmp = ft_strjoin(result, value);
+		free(result);
+		result = tmp;
+	}
+	return (result);
 }
