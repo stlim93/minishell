@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: stelim <stelim@student.42.fr>              +#+  +:+       +#+        */
+/*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 17:29:01 by stelim            #+#    #+#             */
-/*   Updated: 2026/09/13 17:46:07 by stelim           ###   ########.fr       */
+/*   Updated: 2026/09/19 14:33:42 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,12 +26,14 @@ int	ft_is_redir(t_token_type type)
 	return (0);
 }
 
-void	cmd_add_arg(t_cmd *cmd, char *raw_word)
+void	cmd_add_arg(t_cmd *cmd, char *raw_word, int quote_flag)
 {
 	char	**new_argv;
 	int		i;
 
 	new_argv = malloc(sizeof(char *) * (cmd->argc + 2));
+	cmd->quote_flag = realloc(cmd->quote_flag, sizeof(int) * (cmd->argc + 1));
+	cmd->quote_flag[cmd->argc] = quote_flag;
 	i = 0;
 	while (i < cmd->argc)
 	{

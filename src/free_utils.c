@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/16 15:38:43 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/16 17:34:37 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/19 14:35:32 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,7 @@ void	ft_free_cmds(t_cmd *cmds)
 		tmp = cmds->next;
 		ft_free_argv(cmds->argc, cmds->argv);
 		ft_free_redir(cmds->redirs);
+		free(cmds->quote_flag);
 		free(cmds);
 		cmds = tmp;
 	}

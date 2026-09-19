@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/12 08:11:11 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/16 17:56:44 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/19 15:13:26 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,24 +41,24 @@ char	*ft_exit_var(char *result, int status)
 
 void	ft_expand_cmd_args(t_cmd *cmd, t_shell *shell)
 {
-	int		i;
-	char	*tmp;
-	char	*expanded;
-	char	*blank;
+	// int		i;
+	// char	*expanded;
 
-	i = 0;
-	tmp = NULL;
-	while (i < cmd->argc)
-	{
-		blank = ft_strdup("");
-		expanded = ft_expand_word(cmd->argv[i], shell);
-		tmp = ft_append_char(blank, expanded);
-		free(expanded);
-		free(cmd->argv[i]);
-		cmd->argv[i] = ft_strdup(tmp);
-		free(tmp);
-		i++;
-	}
+	(void)cmd;
+	(void)shell;
+	// i = 0;
+	// while (i < cmd->argc)
+	// {
+	// 	if (cmd->quote_flag[i] == 1)
+	// 	{
+	// 		i++;
+	// 		continue ;
+	// 	}
+	// 	expanded = ft_expand_word(cmd->argv[i], shell);
+	// 	free(cmd->argv[i]);
+	// 	cmd->argv[i] = expanded;
+	// 	i++;
+	// }
 }
 
 void	ft_expand_cmd_redirs(t_cmd *cmd, t_shell *shell)

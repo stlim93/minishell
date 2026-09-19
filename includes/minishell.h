@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 18:06:57 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/17 06:30:14 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/19 15:07:22 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,7 @@ typedef struct s_cmd
 {
 	char			**argv;	// raw until expansion runs, final after
 	int				argc;
+	int				*quote_flag;
 	t_redir			*redirs;
 	struct s_cmd	*next;	// next command in the pipeline
 }	t_cmd;
@@ -77,6 +78,15 @@ typedef struct s_shell
 	pid_t			*pids;
 	struct s_cmd	*cmds;
 }	t_shell;
+
+typedef struct s_lexer
+{
+	char	*input;
+	t_shell	*shell;
+	t_token	*origin;
+	t_token	*current;
+	int		i;
+}	t_lexer;
 
 extern int	g_signal;
 
@@ -103,17 +113,17 @@ void	ft_free_redir(t_redir *redir);
 void	ft_free_env(t_shell *shell);
 
 // lexer.c
-void	ft_add_token(t_token **origin, t_token **current, t_token *new);
+t_token	*ft_lexer(char *input, t_shell *shell);
 t_token	*ft_create_token(t_token_type	type, char *content);
-t_token	*ft_lexer(char *input);
-int		ft_operator_token(char *input, int i,
-			t_token **origin, t_token **current);
+t_token	*ft_lexer(char *input, t_shell *shell);
+void	ft_operator_token(t_lexer *lexer);
+void	ft_add_token(t_token **origin, t_token **current, t_token *new);
 
 //lexer_word.c
-int		ft_word_token(char *input, int i, t_token **origin, t_token **current);
+int		ft_word_token(t_lexer *lexer);
 char	*ft_quote(char *input, int *i);
 char	*ft_regular(char *input, int *i);
-char	*ft_process_word(char *input, int *i, int *single);
+char	*ft_process_word(t_lexer *lexer);
 int		ft_tokenise(char *word, int single,
 			t_token **origin, t_token **current);
 
@@ -132,7 +142,7 @@ void	ft_expand_cmd_redirs(t_cmd *cmd, t_shell *shell);
 
 // parser_utils.c
 void	next_token(t_parser *p);
-void	cmd_add_arg(t_cmd *cmd, char *raw_word);
+void	cmd_add_arg(t_cmd *cmd, char *raw_word, int quote_flag);
 void	cmd_add_redir(t_cmd *cmd, t_redir *r);
 t_redir	*new_redir(t_token_type type, char *target);
 

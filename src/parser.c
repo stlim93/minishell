@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: stelim <stelim@student.42singapore.sg>     +#+  +:+       +#+        */
+/*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/05 13:32:30 by stelim            #+#    #+#             */
-/*   Updated: 2026/09/13 23:28:26 by stelim           ###   ########.fr       */
+/*   Updated: 2026/09/19 14:36:02 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ t_cmd	*parse_command(t_parser *p)
 	{
 		if (p->cur->type == WORD)
 		{
-			cmd_add_arg(cmd, p->cur->content);
+			cmd_add_arg(cmd, p->cur->content, p->cur->quote_flag);
 			next_token(p);
 		}
 		else if (!parse_redir(p, cmd))

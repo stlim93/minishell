@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 19:31:07 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/17 05:24:16 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/19 15:08:13 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	ft_process(t_shell *shell, char *input)
 {
 	t_cmd	*cmds;
 
-	shell->token = ft_lexer(input);
+	shell->token = ft_lexer(input, shell);
 	if (!shell->token)
 		return ;
 	cmds = parse_pipeline(shell->token);

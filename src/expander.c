@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expander.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: stelim <stelim@student.42singapore.sg>     +#+  +:+       +#+        */
+/*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/12 06:58:28 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/13 13:55:45 by stelim           ###   ########.fr       */
+/*   Updated: 2026/09/19 14:26:23 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,14 +28,23 @@ void	ft_expander(t_cmd *cmd_list, t_shell *shell)
 char	*ft_expand_word(char *original, t_shell *shell)
 {
 	char	*result;
+	char	tmp[2];
 	int		i;
 
 	result = ft_strdup("");
 	i = 0;
-	if (original[i] != '$')
-		result = ft_append_char(result, original);
-	else
-		result = ft_expand_var(result, original, &i, shell);
+	while (original[i])
+	{
+		if (original[i] != '$')
+		{
+			tmp[0] = original[i];
+			tmp[1] = '\0';
+			result = ft_append_char(result, tmp);
+			i++;
+		}
+		else
+			result = ft_expand_var(result, original, &i, shell);
+	}
 	return (result);
 }
 

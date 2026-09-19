@@ -6,28 +6,27 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/12 06:36:34 by cltan             #+#    #+#             */
-/*   Updated: 2026/08/12 09:17:19 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/19 15:06:42 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/minishell.h"
 
-int	ft_word_token(char *input, int i, t_token **origin, t_token **current)
+int	ft_word_token(t_lexer *lexer)
 {
 	char	*content;
 	char	*buffer;
 	char	*tmp;
-	int		single;
 
-	single = 0;
 	content = ft_strdup("");
-	while (input[i] && !ft_isspace(input[i]) && !ft_isoperator(input[i]))
+	while (lexer->input[lexer->i] && !ft_isspace(lexer->input[lexer->i])
+		&& !ft_isoperator(lexer->input[lexer->i]))
 	{
-		buffer = ft_process_word(input, &i, &single);
+		buffer = ft_process_word(lexer);
 		if (!buffer)
 		{
 			free(content);
-			ft_free_token(*origin);
+			ft_free_token(lexer->origin);
 			return (-1);
 		}
 		tmp = ft_strjoin(content, buffer);
@@ -35,9 +34,10 @@ int	ft_word_token(char *input, int i, t_token **origin, t_token **current)
 		free(buffer);
 		content = tmp;
 	}
-	if (ft_tokenise(content, single, origin, current) == -1)
-		return (-1);
-	return (i);
+	ft_add_token(&lexer->origin, &lexer->current, 
+		ft_create_token(WORD, content));
+	free(content);
+	return (0);
 }
 
 char	*ft_quote(char *input, int *i)
@@ -76,16 +76,28 @@ char	*ft_regular(char *input, int *i)
 	return (content);
 }
 
-char	*ft_process_word(char *input, int *i, int *single)
+char	*ft_process_word(t_lexer *lexer)
 {
-	if (input[*i] == '\'')
+	char	*raw;
+	char	*expanded;
+
+	if (lexer->input[lexer->i] == '\'')
+		return (ft_quote(lexer->input, &lexer->i));
+	else if (lexer->input[lexer->i] == '"')
 	{
-		*single = 1;
-		return (ft_quote(input, i));
+		raw = ft_quote(lexer->input, &lexer->i);
+		if (!raw)
+			return (NULL);
+		expanded = ft_expand_word(raw, lexer->shell);
+		free(raw);
+		return (expanded);
 	}
-	else if (input[*i] == '"')
-		return (ft_quote(input, i));
-	return (ft_regular(input, i));
+	raw = ft_regular(lexer->input, &lexer->i);
+	if (!raw)
+		return (NULL);
+	expanded = ft_expand_word(raw, lexer->shell);
+	free(raw);
+	return (expanded);
 }
 
 int	ft_tokenise(char *word, int single, t_token **origin, t_token **current)
