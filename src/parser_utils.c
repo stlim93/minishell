@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 17:29:01 by stelim            #+#    #+#             */
-/*   Updated: 2026/09/19 17:30:20 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/19 14:33:42 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,26 +29,21 @@ int	ft_is_redir(t_token_type type)
 void	cmd_add_arg(t_cmd *cmd, char *raw_word, int quote_flag)
 {
 	char	**new_argv;
-	int		*new_flags;
 	int		i;
 
 	new_argv = malloc(sizeof(char *) * (cmd->argc + 2));
-	new_flags = malloc(sizeof(int) * (cmd->argc + 1));
+	cmd->quote_flag = realloc(cmd->quote_flag, sizeof(int) * (cmd->argc + 1));
 	cmd->quote_flag[cmd->argc] = quote_flag;
 	i = 0;
 	while (i < cmd->argc)
 	{
 		new_argv[i] = cmd->argv[i];
-		new_flags[i] = cmd->quote_flag[i];
 		i++;
 	}
 	new_argv[i] = ft_strdup(raw_word);
 	new_argv[i + 1] = NULL;
-	new_flags[i] = quote_flag;
 	free(cmd->argv);
-	free(cmd->quote_flag);
 	cmd->argv = new_argv;
-	cmd->quote_flag = new_flags;
 	cmd->argc++;
 }
 
