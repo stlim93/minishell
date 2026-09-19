@@ -76,4 +76,5 @@ void	ft_free_env(t_shell *shell)
 		i++;
 	}
 	free(shell->envp);
+	shell->envp = NULL;
 }
