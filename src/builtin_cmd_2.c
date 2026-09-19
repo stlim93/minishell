@@ -6,11 +6,28 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/14 11:39:17 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/14 13:19:38 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/19 16:58:50 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/minishell.h"
+
+static int	ft_export_validation(char *arg)
+{
+	int	i;
+
+	i = 0;
+	if (!arg || (!ft_isalpha(arg[i]) && arg[i] != '_'))
+		return (0);
+	i++;
+	while (arg[i] && arg[i] != '=')
+	{
+		if (!ft_isalnum(arg[i]) && arg[i] != '_')
+			return (0);
+		i++;
+	}
+	return (1);
+}
 
 int	ft_export(t_cmd *cmd, t_shell *shell)
 {
@@ -21,7 +38,17 @@ int	ft_export(t_cmd *cmd, t_shell *shell)
 	i = 1;
 	while (cmd->argv[i])
 	{
-		ft_set_env(cmd->argv[i], shell);
+		if (!ft_export_validation(cmd->argv[i]))
+		{
+			ft_putstr_fd("minishell: export: `", 2);
+			ft_putstr_fd(cmd->argv[i], 2);
+			ft_putstr_fd("': not a valid identifier\n", 2);
+			shell->exit_status = 1;
+			i++;
+			continue ;
+		}
+		if (ft_strchr(cmd->argv[i], '='))
+			ft_set_env(cmd->argv[i], shell);
 		i++;
 	}
 	return (0);
