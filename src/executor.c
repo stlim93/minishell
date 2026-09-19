@@ -100,6 +100,11 @@ void	ft_execute(t_cmd *cmds, t_shell *shell)
 	int		n_cmds;
 	pid_t	*pids;
 
+	if (cmds->argc == 0 && !cmds->next)
+	{
+		shell->exit_status = 0;
+		return ;
+	}
 	if (!cmds->next && ft_builtin(cmds))
 	{
 		ft_exec_builtin(cmds, shell);
