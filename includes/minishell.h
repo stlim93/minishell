@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
+/*   By: stelim <stelim@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/21 18:06:57 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/19 15:07:22 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/19 15:42:24 by stelim           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,10 +114,10 @@ void	ft_free_env(t_shell *shell);
 
 // lexer.c
 t_token	*ft_lexer(char *input, t_shell *shell);
-t_token	*ft_create_token(t_token_type	type, char *content);
+t_token	*create_token(t_token_type	type, char *content);
 t_token	*ft_lexer(char *input, t_shell *shell);
 void	ft_operator_token(t_lexer *lexer);
-void	ft_add_token(t_token **origin, t_token **current, t_token *new);
+void	add_token(t_token **origin, t_token **current, t_token *new);
 
 //lexer_word.c
 int		ft_word_token(t_lexer *lexer);
@@ -137,7 +137,6 @@ char	*ft_expand_var(char *result, char *content, int *i, t_shell *shell);
 // expander_utils.c
 char	*ft_append_char(char *str, char *appendage);
 char	*ft_var_value(char *search, char **envp);
-void	ft_expand_cmd_args(t_cmd *cmd, t_shell *shell);
 void	ft_expand_cmd_redirs(t_cmd *cmd, t_shell *shell);
 
 // parser_utils.c
