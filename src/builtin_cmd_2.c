@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/14 11:39:17 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/19 16:58:50 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/19 17:05:33 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ int	ft_export(t_cmd *cmd, t_shell *shell)
 			ft_set_env(cmd->argv[i], shell);
 		i++;
 	}
-	return (0);
+	return (shell->exit_status);
 }
 
 void	ft_set_env(char *arg, t_shell *shell)

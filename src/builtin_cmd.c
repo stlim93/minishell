@@ -6,7 +6,7 @@
 /*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/14 08:45:57 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/19 16:45:04 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/19 17:02:13 by cltan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,6 +91,11 @@ int	ft_cd(t_cmd *cmd, t_shell *shell)
 	char	*old_pwd;
 	char	*new_pwd;
 
+	if (cmd->argc > 2)
+	{
+		ft_putstr_fd("minishell: cd: too many arguments\n", 2);
+		return (1);
+	}
 	if (cmd->argc == 1)
 		path = ft_home_value("HOME", shell->envp);
 	else
