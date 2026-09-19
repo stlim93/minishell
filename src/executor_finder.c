@@ -3,14 +3,31 @@
 /*                                                        :::      ::::::::   */
 /*   executor_finder.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
+/*   By: stelim <stelim@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/17 05:42:45 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/17 05:52:01 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/19 21:30:15 by stelim           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/minishell.h"
+
+int	ft_check_executable(char *path)
+{
+	struct stat	sb;
+	int			is_dir;
+	int			flag;
+
+	flag = stat(path, &sb);
+	is_dir = (sb.st_mode & 0170000) == 0040000;
+	if (flag == -1)
+		return (1);
+	if (is_dir)
+		return (2);
+	if (access(path, X_OK) != 0)
+		return (3);
+	return (0);
+}
 
 char	*ft_return_path(char **paths, char *bin)
 {
@@ -26,7 +43,7 @@ char	*ft_return_path(char **paths, char *bin)
 		free(path);
 		if (!ret)
 			return (NULL);
-		if (access(ret, X_OK) == 0)
+		if (ft_check_executable(ret) == 0)
 			return (ret);
 		free(ret);
 		ret = NULL;
@@ -74,8 +91,6 @@ char	*ft_find_executable(char *bin, t_shell *shell)
 	}
 	paths = ft_split(path, ':');
 	ret = ft_return_path(paths, bin);
-	if (!ret && access(bin, X_OK) == 0)
-		ret = bin;
 	ft_free_paths(paths);
 	return (ret);
 }
