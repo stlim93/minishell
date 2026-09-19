@@ -36,11 +36,13 @@ t_cmd	*parse_command(t_parser *p)
 	cmd = ft_calloc(1, sizeof(t_cmd));
 	while (p->cur && (p->cur->type == WORD || ft_is_redir(p->cur->type)))
 	{
-		if (p->cur->type == WORD)
+		if (p->cur->type == WORD && ft_strncmp(p->cur->content, "", 1) != 0)
 		{
 			cmd_add_arg(cmd, p->cur->content, p->cur->quote_flag);
 			next_token(p);
 		}
+		else if (ft_strncmp(p->cur->content, "", 1) == 0)
+			next_token(p);
 		else if (!parse_redir(p, cmd))
 			return (cmd);
 	}
