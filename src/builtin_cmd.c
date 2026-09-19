@@ -57,7 +57,6 @@ int	ft_exit(t_cmd *cmd, t_shell *shell)
 		ft_putstr_fd("minishell: exit: numeric argument required\n", 2);
 		code = 2;
 	}
-	ft_free_all(shell->cmds, shell);
 	exit(code);
 }
 
