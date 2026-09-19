@@ -19,7 +19,6 @@ void	ft_expander(t_cmd *cmd_list, t_shell *shell)
 	cmd = cmd_list;
 	while (cmd)
 	{
-		ft_expand_cmd_args(cmd, shell);
 		ft_expand_cmd_redirs(cmd, shell);
 		cmd = cmd->next;
 	}

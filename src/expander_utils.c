@@ -39,28 +39,6 @@ char	*ft_exit_var(char *result, int status)
 	return (tmp);
 }
 
-void	ft_expand_cmd_args(t_cmd *cmd, t_shell *shell)
-{
-	// int		i;
-	// char	*expanded;
-
-	(void)cmd;
-	(void)shell;
-	// i = 0;
-	// while (i < cmd->argc)
-	// {
-	// 	if (cmd->quote_flag[i] == 1)
-	// 	{
-	// 		i++;
-	// 		continue ;
-	// 	}
-	// 	expanded = ft_expand_word(cmd->argv[i], shell);
-	// 	free(cmd->argv[i]);
-	// 	cmd->argv[i] = expanded;
-	// 	i++;
-	// }
-}
-
 void	ft_expand_cmd_redirs(t_cmd *cmd, t_shell *shell)
 {
 	t_redir	*r;

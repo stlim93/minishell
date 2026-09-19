@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexer_word.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
+/*   By: stelim <stelim@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/12 06:36:34 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/19 15:06:42 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/19 15:42:24 by stelim           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,8 +34,8 @@ int	ft_word_token(t_lexer *lexer)
 		free(buffer);
 		content = tmp;
 	}
-	ft_add_token(&lexer->origin, &lexer->current, 
-		ft_create_token(WORD, content));
+	add_token(&lexer->origin, &lexer->current,
+		create_token(WORD, content));
 	free(content);
 	return (0);
 }
@@ -104,11 +104,11 @@ int	ft_tokenise(char *word, int single, t_token **origin, t_token **current)
 {
 	t_token	*new;
 
-	new = ft_create_token(WORD, word);
+	new = create_token(WORD, word);
 	if (!new)
 		return (-1);
 	new->quote_flag = single;
-	ft_add_token(origin, current, new);
+	add_token(origin, current, new);
 	free(word);
 	return (0);
 }

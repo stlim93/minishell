@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lexer.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cltan <cltan@student.42singapore.sg>       +#+  +:+       +#+        */
+/*   By: stelim <stelim@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/10 17:13:14 by cltan             #+#    #+#             */
-/*   Updated: 2026/09/19 15:06:58 by cltan            ###   ########.fr       */
+/*   Updated: 2026/09/19 15:42:24 by stelim           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,39 +35,30 @@ t_token	*ft_lexer(char *input, t_shell *shell)
 	return (lex.origin);
 }
 
-void	ft_operator_token(t_lexer *lexer)
+void	ft_operator_token(t_lexer *l)
 {
 	char	*input;
 	int		*i;
 
-	input = lexer->input;
-	i = &lexer->i;
+	input = l->input;
+	i = &l->i;
 	if (input[*i] == '|')
-		ft_add_token(&lexer->origin, &lexer->current, 
-			ft_create_token(PIPE, "|"));
+		add_token(&l->origin, &l->current,
+			create_token(PIPE, "|"));
 	else if (ft_isoperator(input[*i + 1]))
 	{
 		if (input[*i] == '<' && input[*i + 1] == '<')
-		{
-			ft_add_token(&lexer->origin, &lexer->current, 
-				ft_create_token(DELIMITER, "<<"));
-			(*i)++;
-		}
+			add_token(&l->origin, &l->current, create_token(DELIMITER, "<<"));
 		else if (input[*i] == '>' && input[*i + 1] == '>')
-		{
-			ft_add_token(&lexer->origin, &lexer->current, 
-				ft_create_token(APPEND, ">>"));
-			(*i)++;
-		}
+			add_token(&l->origin, &l->current, create_token(APPEND, ">>"));
+		(*i)++;
 	}
 	else
 	{
 		if (input[*i] == '<')
-			ft_add_token(&lexer->origin, &lexer->current, 
-				ft_create_token(DIR_IN, "<"));
+			add_token(&l->origin, &l->current, create_token(DIR_IN, "<"));
 		else if (input[*i] == '>')
-			ft_add_token(&lexer->origin, &lexer->current, 
-				ft_create_token(DIR_OUT, ">"));
+			add_token(&l->origin, &l->current, create_token(DIR_OUT, ">"));
 	}
 	(*i)++;
 }
