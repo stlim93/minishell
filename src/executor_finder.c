@@ -19,9 +19,9 @@ int	ft_check_executable(char *path)
 	int			flag;
 
 	flag = stat(path, &sb);
-	is_dir = (sb.st_mode & 0170000) == 0040000;
 	if (flag == -1)
 		return (1);
+	is_dir = (sb.st_mode & 0170000) == 0040000;
 	if (is_dir)
 		return (2);
 	if (access(path, X_OK) != 0)
