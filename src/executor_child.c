@@ -19,7 +19,6 @@ int	ft_exec_path(t_cmd *cmds, t_shell *shell)
 	path = ft_find_executable(cmds->argv[0], shell);
 	if (!path)
 	{
-		ft_putstr_fd("minishell: ", 2);
 		ft_putstr_fd(cmds->argv[0], 2);
 		ft_putstr_fd(": command not found\n", 2);
 		return (127);
