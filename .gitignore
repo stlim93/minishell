@@ -1,1 +1,9 @@
 .DS_Store
+obj/*
+libft/*.o
+libft/*.a
+.gitignore
+*.txt
+test*
+*.py
+minishell
