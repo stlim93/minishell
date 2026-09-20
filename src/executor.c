@@ -28,17 +28,11 @@ void	ft_exec_child(t_cmd *cmds, int *fd, t_shell *shell)
 		exit(0);
 	}
 	if (ft_builtin(cmds))
-	{
 		exit_code = ft_run_builtin(cmds, shell);
-		ft_free_all(shell->cmds, shell);
-		exit(exit_code);
-	}
 	else
-	{
 		exit_code = ft_exec_path(cmds, shell);
-		ft_free_all(shell->cmds, shell);
-		exit(exit_code);
-	}
+	ft_free_all(shell->cmds, shell);
+	exit(exit_code);
 }
 
 int	ft_fork_child(t_cmd *cmds, int *fd, t_shell *shell)
