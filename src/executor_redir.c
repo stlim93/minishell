@@ -108,4 +108,5 @@ void	ft_redirect(t_cmd *cmds, t_shell *shell)
 		}
 		r = r->next;
 	}
+	close(real_stdin);
 }
