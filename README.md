@@ -62,6 +62,51 @@ make fclean
 make re
 ```
 
+**Creating readline suppression**
+```
+{
+   <rl_initialize_suppression>
+   Memcheck:Leak
+   ...
+   fun:rl_initialize
+}
+
+{
+   <rl_redisplay_suppression>
+   Memcheck:Leak
+   ...
+   fun:rl_redisplay
+}
+
+{
+   <rl_set_prompt_suppression>
+   Memcheck:Leak
+   ...
+   fun:rl_set_prompt
+}
+
+{
+   <readline_internal_char_suppression>
+   Memcheck:Leak
+   ...
+   fun:readline_internal_char
+}
+
+{
+   <readline_internal_teardown_suppression>
+   Memcheck:Leak
+   ...
+   fun:readline_internal_teardown
+}
+
+{
+   <add_history_suppression>
+   Memcheck:Leak
+   ...
+   fun:add_history
+}
+```
+
 ## Resources
 
 - [Bash manual](https://www.gnu.org/software/bash/manual/bash.html) — reference for expected behaviour
