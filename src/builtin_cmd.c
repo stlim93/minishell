@@ -59,7 +59,10 @@ int	ft_exit(t_cmd *cmd, t_shell *shell)
 	}
 	close(3);
 	close(4);
-	ft_free_all(cmd, shell);
+	if (shell->envp !=NULL)
+		ft_free_env(shell);
+	if (cmd != NULL)
+		ft_free_cmds(cmd);
 	exit(code);
 }
 
