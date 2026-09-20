@@ -36,6 +36,11 @@ char	*ft_return_path(char **paths, char *bin)
 	char	*ret;
 
 	i = 0;
+	if (paths[0] == (void *)0)
+	{
+		printf("%s\n", paths[0]);
+		return (NULL);
+	}
 	while (paths[i] != NULL)
 	{
 		path = ft_strjoin(paths[i], "/");
@@ -71,26 +76,28 @@ void	ft_free_paths(char **strings)
 char	*ft_find_executable(char *bin, t_shell *shell)
 {
 	char	*path;
-	char	**envp;
 	char	**paths;
 	char	*ret;
 	int		i;
 
 	i = 0;
 	path = NULL;
-	envp = shell->envp;
-	while (envp[i] != NULL)
+	ret = NULL;
+	while (shell->envp[i] != NULL)
 	{
-		if (ft_strncmp(envp[i], "PATH=", 5) == 0)
+		if (ft_strncmp(shell->envp[i], "PATH=", 5) == 0)
 		{
-			path = ft_strchr(envp[i], '=');
+			path = ft_strchr(shell->envp[i], '=');
 			path++;
 			break ;
 		}
 		i++;
 	}
-	paths = ft_split(path, ':');
-	ret = ft_return_path(paths, bin);
-	ft_free_paths(paths);
+	if (path != NULL)
+	{
+		paths = ft_split(path, ':');
+		ret = ft_return_path(paths, bin);
+		ft_free_paths(paths);
+	}
 	return (ret);
 }
